@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Big+Shoulders+Display:wght@800;900&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=League+Gothic:wdth@75..100&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Big+Shoulders+Display:wght@800;900&family=Caveat:wght@600;700&family=Instrument+Serif:ital@0;1&family=League+Gothic:wdth@75..100&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@700;800&display=swap');
 @import "tailwindcss";
 
 @theme {
@@ -566,4 +566,45 @@
     border-radius: 4px;
     box-shadow: 0 18px 36px rgba(32, 22, 6, 0.28);
     border: 1px solid rgba(26, 22, 16, 0.12);
+}
+
+/* =========================================================
+   NATHIKA MEDIA KIT V2 - SOFT PASTEL AQUA EDITORIAL SYSTEM
+   Palette inspired by Nathika's pastel aqua surf rashguard:
+   Base ice-aqua #F3FBFA / Mint-aqua #BCECE7 / Ocean Teal #1F8E84
+   Cerulean Sky #2CA3CE / Soft Slate-Indigo Ink #233044
+   ========================================================= */
+.font-pastel-sans {
+    font-family: 'Outfit', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.font-pastel-serif {
+    font-family: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+}
+
+.pastel-surface-card {
+    background: rgba(255, 255, 255, 0.84);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid rgba(35, 48, 68, 0.08);
+    box-shadow:
+        0 18px 44px -20px rgba(31, 142, 132, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.pastel-aqua-card {
+    background: linear-gradient(145deg, #d7f5f2 0%, #c4eee9 52%, #daf1fa 100%);
+    border: 1px solid rgba(31, 142, 132, 0.14);
+    box-shadow:
+        0 20px 46px -20px rgba(31, 142, 132, 0.22),
+        inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.pastel-scrollbar-none {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+}
+
+.pastel-scrollbar-none::-webkit-scrollbar {
+    display: none;
 }
