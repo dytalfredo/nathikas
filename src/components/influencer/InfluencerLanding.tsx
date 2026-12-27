@@ -11,8 +11,6 @@ import {
     ChevronDown,
     ShoppingBag,
     MessageCircle,
-    Volume2,
-    VolumeX,
     Check,
     TrendingUp,
     Eye,
@@ -235,48 +233,22 @@ const SERVICE_OPTIONS = [
     },
 ];
 
-const PORTFOLIO_REELS = [
-    {
-        id: '01',
-        src: '/videos/videonati1.mp4',
-        poster: '/influencer/opt/reel-poster-1.webp',
-        category: 'Lifestyle & Vibe',
-        title: 'Conexión sin filtros',
-        meta: 'Reel editorial · 01',
-    },
-    {
-        id: '02',
-        src: '/videos/videonati2.mp4',
-        poster: '/influencer/opt/reel-poster-2.webp',
-        category: 'Sport & Agua',
-        title: 'Comunidad en movimiento',
-        meta: 'Storytelling · 02',
-    },
-    {
-        id: '03',
-        src: '/videos/videonati1.mp4#t=4',
-        poster: '/influencer/opt/reel-poster-3.webp',
-        category: 'Eventos & Marcas',
-        title: 'Energía que contagia',
-        meta: 'Formato vertical · 03',
-    },
-    {
-        id: '04',
-        src: '/videos/chamoybol.mp4',
-        poster: '/influencer/opt/reel-poster-4.webp',
-        category: 'Dirección Creativa',
-        title: 'Sabor & autenticidad',
-        meta: 'Campaña marca · 04',
-    },
-    {
-        id: '05',
-        src: '/videos/videonati2.mp4#t=3',
-        poster: '/influencer/opt/reel-poster-5.webp',
-        category: 'Travelling',
-        title: 'Explorando el mundo',
-        meta: 'On the road · 05',
-    },
+const PORTFOLIO_REELS: { id: string; index: string; url: string; poster: string | null }[] = [
+    { id: 'DfTGJfcOTmL', index: '01', url: 'https://www.instagram.com/reel/DfTGJfcOTmL/', poster: '/influencer/opt/ig-reel-01.webp' },
+    { id: 'DfOKfp6uNuF', index: '02', url: 'https://www.instagram.com/reel/DfOKfp6uNuF/', poster: '/influencer/opt/ig-reel-02.webp' },
+    { id: 'Dehx_dqP4OO', index: '03', url: 'https://www.instagram.com/reel/Dehx_dqP4OO/', poster: '/influencer/opt/ig-reel-03.webp' },
+    { id: 'DesJOwNvRoj', index: '04', url: 'https://www.instagram.com/reel/DesJOwNvRoj/', poster: '/influencer/opt/ig-reel-04.webp' },
+    { id: 'DgNfM_QuXw7', index: '05', url: 'https://www.instagram.com/reel/DgNfM_QuXw7/', poster: '/influencer/opt/ig-reel-05.webp' },
+    { id: 'DgiV4tDhEZ0', index: '06', url: 'https://www.instagram.com/reel/DgiV4tDhEZ0/', poster: '/influencer/opt/ig-reel-06.webp' },
+    { id: 'DhdgyukJtE5', index: '07', url: 'https://www.instagram.com/reel/DhdgyukJtE5/', poster: '/influencer/opt/ig-reel-07.webp' },
+    { id: 'DgJA8Zbvilb', index: '08', url: 'https://www.instagram.com/reel/DgJA8Zbvilb/', poster: '/influencer/opt/ig-reel-08.webp' },
+    { id: 'Dfk5a_YvdaW', index: '09', url: 'https://www.instagram.com/reel/Dfk5a_YvdaW/', poster: '/influencer/opt/ig-reel-09.webp' },
+    { id: 'DfILx18M4VX', index: '10', url: 'https://www.instagram.com/reel/DfILx18M4VX/', poster: null },
+    { id: 'DeA2A06Os53', index: '11', url: 'https://www.instagram.com/reel/DeA2A06Os53/', poster: null },
+    { id: 'DgLtIOevCWs', index: '12', url: 'https://www.instagram.com/reel/DgLtIOevCWs/', poster: '/influencer/opt/ig-reel-12.webp' },
 ];
+
+const INITIAL_AUTO_REEL_IDS = PORTFOLIO_REELS.slice(0, 4).map((r) => r.id);
 
 const INFLUENCER_FAQS = [
     {
@@ -470,63 +442,6 @@ const SectionPhotoBreak = React.memo(function SectionPhotoBreak({
                 </motion.div>
             </div>
         </div>
-    );
-});
-
-/** Viewport-aware Reel video player: defers MP4 download until near viewport and pauses offscreen for silky 60fps scroll */
-const LazyReelVideo = React.memo(function LazyReelVideo({
-    src,
-    poster,
-    isUnmuted,
-}: {
-    src: string;
-    poster: string;
-    isUnmuted: boolean;
-}) {
-    const videoRef = useRef<HTMLVideoElement>(null);
-    const [shouldLoad, setShouldLoad] = useState(false);
-
-    useEffect(() => {
-        const el = videoRef.current;
-        if (!el) return;
-
-        const observer = new IntersectionObserver(
-            ([entry]) => {
-                if (entry.isIntersecting) {
-                    setShouldLoad(true);
-                    el.play().catch(() => undefined);
-                } else {
-                    el.pause();
-                }
-            },
-            { rootMargin: '240px 0px', threshold: 0.1 }
-        );
-
-        observer.observe(el);
-        return () => observer.disconnect();
-    }, []);
-
-    useEffect(() => {
-        const el = videoRef.current;
-        if (!el) return;
-        el.muted = !isUnmuted;
-        if (isUnmuted) {
-            setShouldLoad(true);
-            el.play().catch(() => undefined);
-        }
-    }, [isUnmuted]);
-
-    return (
-        <video
-            ref={videoRef}
-            src={shouldLoad ? src : undefined}
-            poster={poster}
-            loop
-            muted={!isUnmuted}
-            playsInline
-            preload="none"
-            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
-        />
     );
 });
 
@@ -910,7 +825,7 @@ const InteractiveMotoPostcard = React.memo(function InteractiveMotoPostcard() {
 
 export default function InfluencerLanding(_props: Props) {
     const [menuOpen, setMenuOpen] = useState(false);
-    const [unmutedVideoIdx, setUnmutedVideoIdx] = useState<number | null>(null);
+    const [activeReelIds, setActiveReelIds] = useState<string[]>(INITIAL_AUTO_REEL_IDS);
     const [brandName, setBrandName] = useState('');
     const [contactPhone, setContactPhone] = useState('');
     const [contactEmail, setContactEmail] = useState('');
@@ -922,6 +837,18 @@ export default function InfluencerLanding(_props: Props) {
 
     const selectorRef = useRef<HTMLDivElement>(null);
     const reelsScrollerRef = useRef<HTMLDivElement>(null);
+
+    const activateSingleReel = (reelId: string, cardEl?: HTMLElement | null) => {
+        // Exclusive playback: unmounts every other Instagram embed so no other video keeps playing
+        setActiveReelIds([reelId]);
+        if (cardEl) {
+            cardEl.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        }
+    };
+
+    const closeReel = (reelId: string) => {
+        setActiveReelIds((prev) => prev.filter((id) => id !== reelId));
+    };
 
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
@@ -1726,7 +1653,7 @@ export default function InfluencerLanding(_props: Props) {
                                 </span>
                             </h2>
                             <p className="mt-3 text-base sm:text-lg text-[#52647A]">
-                                Toca cualquier video para activar o silenciar el audio y desliza para explorar.
+                                Los primeros Reels cargan al instante; desliza y toca cualquier tarjeta para reproducirlo mientras los demás se apagan automáticamente.
                             </p>
                         </div>
 
@@ -1750,74 +1677,142 @@ export default function InfluencerLanding(_props: Props) {
                         </div>
                     </motion.div>
 
-                    {/* Horizontal Reels Gallery */}
+                    {/* Horizontal Hybrid Instagram Reels Gallery (First 2 auto-load on view, rest are zero-weight Click-to-Play facades; playing one unmounts all others) */}
                     <div
                         ref={reelsScrollerRef}
                         className="flex gap-5 sm:gap-6 overflow-x-auto snap-x snap-mandatory pb-6 pastel-scrollbar-none -mx-4 px-4 sm:mx-0 sm:px-0"
                     >
                         {PORTFOLIO_REELS.map((reel, idx) => {
-                            const isUnmuted = unmutedVideoIdx === idx;
+                            const isMounted = activeReelIds.includes(reel.id);
                             return (
                                 <motion.article
                                     key={reel.id}
                                     initial={{ opacity: 0, y: 18 }}
                                     whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true, amount: 0.2 }}
-                                    transition={{ duration: 0.55, delay: idx * 0.06, ease: EASE_SOFT }}
-                                    className="snap-start shrink-0 w-[258px] sm:w-[290px] lg:w-[305px] flex flex-col gap-3.5"
+                                    viewport={REVEAL_ONCE}
+                                    transition={{ duration: 0.52, delay: Math.min(idx, 3) * 0.05, ease: EASE_SOFT }}
+                                    className="snap-start shrink-0 w-[290px] sm:w-[312px] flex flex-col gap-3"
                                 >
-                                    <div
-                                        role="button"
-                                        tabIndex={0}
-                                        onClick={() =>
-                                            setUnmutedVideoIdx((prev) => (prev === idx ? null : idx))
-                                        }
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter' || e.key === ' ') {
-                                                e.preventDefault();
-                                                setUnmutedVideoIdx((prev) =>
-                                                    prev === idx ? null : idx
-                                                );
-                                            }
-                                        }}
-                                        aria-label={`${isUnmuted ? 'Silenciar' : 'Activar audio de'} ${reel.title}`}
-                                        className="group relative aspect-[9/15.5] rounded-[2rem] bg-white p-2 shadow-[0_20px_44px_-22px_rgba(29,142,132,0.28)] border border-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1D8E84]"
-                                    >
-                                        <div className="relative w-full h-full rounded-[1.55rem] overflow-hidden bg-[#DCF4F1]">
-                                            <LazyReelVideo
-                                                src={reel.src}
-                                                poster={reel.poster}
-                                                isUnmuted={isUnmuted}
-                                            />
-
-                                            <div className="absolute inset-0 bg-linear-to-t from-[#162733]/40 via-transparent to-[#162733]/10 pointer-events-none" />
-
-                                            {/* Minimal Sound Toggle */}
-                                            <div className="absolute top-3.5 right-3.5">
-                                                <span
-                                                    className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors ${isUnmuted
-                                                        ? 'bg-[#1D8E84] text-white'
-                                                        : 'bg-white/88 text-[#223045] group-hover:bg-white'
-                                                        }`}
+                                    <div className="relative rounded-[2rem] bg-white p-2 shadow-[0_20px_44px_-22px_rgba(29,142,132,0.28)] border border-white">
+                                        {/* Exact 9:16 frameless viewport mask: clips Instagram's top header, side black bars, and bottom likes bar */}
+                                        <div className="relative w-[274px] h-[486px] sm:w-[296px] sm:h-[526px] rounded-[1.55rem] overflow-hidden bg-linear-to-br from-[#DCF5F2] via-[#EBF9F8] to-[#D6EFFA]">
+                                            {isMounted ? (
+                                                <>
+                                                    <iframe
+                                                        src={`https://www.instagram.com/reel/${reel.id}/embed/`}
+                                                        title={`Instagram Reel ${reel.index} de @nathika._`}
+                                                        loading="lazy"
+                                                        scrolling="no"
+                                                        allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
+                                                        allowFullScreen
+                                                        className="absolute left-1/2 -translate-x-1/2 -top-[58px] w-[400px] h-[720px] sm:w-[432px] sm:h-[760px] max-w-none border-0 bg-[#102636]"
+                                                    />
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => closeReel(reel.id)}
+                                                        aria-label={`Cerrar Reel ${reel.index}`}
+                                                        title="Cerrar reproductor"
+                                                        className="absolute top-3 right-3 z-20 w-8 h-8 rounded-full bg-black/45 hover:bg-[#1D8E84] text-white backdrop-blur-sm border border-white/25 shadow-sm flex items-center justify-center transition-colors cursor-pointer"
+                                                    >
+                                                        <X size={14} strokeWidth={2.2} />
+                                                    </button>
+                                                </>
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    onClick={(e) =>
+                                                        activateSingleReel(
+                                                            reel.id,
+                                                            e.currentTarget.closest('article')
+                                                        )
+                                                    }
+                                                    aria-label={`Reproducir Reel ${reel.index} de @nathika._`}
+                                                    className="group relative w-full h-full flex flex-col items-center justify-between p-5 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1D8E84] focus-visible:ring-inset"
                                                 >
-                                                    {isUnmuted ? (
-                                                        <Volume2 size={15} strokeWidth={1.8} />
+                                                    {reel.poster ? (
+                                                        <>
+                                                            <img
+                                                                src={reel.poster}
+                                                                alt={`Miniatura Reel ${reel.index} de @nathika._`}
+                                                                width={360}
+                                                                height={640}
+                                                                loading="lazy"
+                                                                decoding="async"
+                                                                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                                                            />
+                                                            <div
+                                                                aria-hidden="true"
+                                                                className="absolute inset-0 bg-linear-to-b from-[#092434]/40 via-[#092434]/15 to-[#092434]/55"
+                                                            />
+                                                        </>
                                                     ) : (
-                                                        <VolumeX size={15} strokeWidth={1.8} />
+                                                        <>
+                                                            <SubtleHibiscusContour className="pointer-events-none absolute -right-10 -top-10 w-44 h-44 opacity-60 group-hover:rotate-12 transition-transform duration-500" />
+                                                            <SubtleHibiscusContour className="pointer-events-none absolute -left-12 -bottom-12 w-48 h-48 rotate-45 opacity-45" />
+                                                        </>
                                                     )}
-                                                </span>
-                                            </div>
+
+                                                    {/* Top handle strip */}
+                                                    <div className="relative z-10 w-full flex items-center justify-between">
+                                                        <span
+                                                            className={`inline-flex items-center gap-1.5 text-sm font-medium ${reel.poster
+                                                                ? 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]'
+                                                                : 'text-[#156962]'
+                                                                }`}
+                                                        >
+                                                            <Instagram size={15} strokeWidth={1.8} />
+                                                            <span>@nathika._</span>
+                                                        </span>
+                                                        <span
+                                                            className={`text-xs font-semibold uppercase tracking-[0.14em] ${reel.poster
+                                                                ? 'text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.45)]'
+                                                                : 'text-[#5E7287]'
+                                                                }`}
+                                                        >
+                                                            Reel {reel.index}
+                                                        </span>
+                                                    </div>
+
+                                                    {/* Center Play Trigger */}
+                                                    <div className="relative z-10 flex flex-col items-center gap-3">
+                                                        <span className="relative w-16 h-16 rounded-full bg-[#1D8E84]/92 group-hover:bg-[#17776E] text-white shadow-[0_18px_36px_-8px_rgba(6,28,36,0.55)] ring-4 ring-white/85 flex items-center justify-center transition-all duration-200 group-hover:scale-108">
+                                                            <Play size={24} strokeWidth={1.8} className="fill-white ml-1" />
+                                                        </span>
+                                                        {!reel.poster && (
+                                                            <p className="font-pastel-serif italic text-3xl text-[#223045] leading-none">
+                                                                Ver Reel
+                                                            </p>
+                                                        )}
+                                                    </div>
+
+                                                    {/* Bottom subtle cue */}
+                                                    <span
+                                                        className={`relative z-10 text-xs font-medium px-3 py-1 rounded-full ${reel.poster
+                                                            ? 'bg-black/35 text-white backdrop-blur-xs border border-white/20'
+                                                            : 'text-[#1D8E84]'
+                                                            }`}
+                                                    >
+                                                        Toca para reproducir
+                                                    </span>
+                                                </button>
+                                            )}
                                         </div>
                                     </div>
 
-                                    {/* Clean Gallery Label Below Card */}
-                                    <div className="px-1.5">
-                                        <h3 className="text-lg font-medium text-[#223045] tracking-tight">
-                                            {reel.title}
-                                        </h3>
-                                        <p className="text-sm text-[#5E7287] mt-0.5">
-                                            {reel.category}
-                                        </p>
+                                    {/* Clean Link Row Below Card */}
+                                    <div className="px-2 flex items-center justify-between gap-2">
+                                        <span className="text-sm font-medium text-[#5E7287]">
+                                            Reel {reel.index} · Instagram
+                                        </span>
+                                        <a
+                                            href={reel.url}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-1 text-sm font-medium text-[#1D8E84] hover:text-[#156962] transition-colors"
+                                        >
+                                            <span>Abrir en IG</span>
+                                            <ArrowUpRight size={14} strokeWidth={1.8} />
+                                        </a>
                                     </div>
                                 </motion.article>
                             );
