@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { db } from '../../lib/firebase';
+import { db, auth } from '../../lib/firebase';
+import appConfig from '../../data/app-config.json';
 import { useAuthStore } from '../../store/authStore';
 import { useAlertStore } from '../../store/alertStore';
 import { collection, query, orderBy, onSnapshot, doc, updateDoc, where, writeBatch, increment, getDoc, getDocs, addDoc, serverTimestamp, limit } from 'firebase/firestore';
@@ -31,6 +32,9 @@ interface OrderItem {
     name: string;
     quantity: number;
     price: number;
+    isPromotion?: boolean;
+    promotionId?: string;
+    promoProducts?: { id: string; quantity: number }[];
 }
 
 interface Order {
@@ -104,10 +108,46 @@ export default function OrdersView({ filterByStatus, title, autoOpenOrderId, onM
     const [pendingStatusUpdate, setPendingStatusUpdate] = useState<{ orderId: string, status: string } | null>(null);
     const [isUpdating, setIsUpdating] = useState(false);
 
+    const resolveStockAdjustments = async (items: OrderItem[]) => {
+        const totals = new Map<string, number>();
+
+        for (const item of items) {
+            if (item.isPromotion) {
+                if (Array.isArray(item.promoProducts) && item.promoProducts.length > 0) {
+                    item.promoProducts.forEach((pp) => {
+                        const qty = (pp.quantity || 1) * item.quantity;
+                        totals.set(pp.id, (totals.get(pp.id) || 0) + qty);
+                    });
+                } else {
+                    const promoSnap = await getDoc(doc(db, "promotions", item.promotionId || item.id));
+                    if (promoSnap.exists()) {
+                        const applicable = promoSnap.data()?.applicableProducts || [];
+                        applicable.forEach((ap: any) => {
+                            if (ap?.productId) {
+                                const qty = (ap.quantity || 1) * item.quantity;
+                                totals.set(ap.productId, (totals.get(ap.productId) || 0) + qty);
+                            }
+                        });
+                    }
+                }
+            } else if (item.id) {
+                totals.set(item.id, (totals.get(item.id) || 0) + item.quantity);
+            }
+        }
+
+        return totals;
+    };
+
     const executeStatusUpdate = async (orderId: string, newStatus: string, trackingNumber?: string, cancelReason?: string) => {
         const order = orders.find(o => o.id === orderId) || selectedOrder;
 
-        if (!order) return;
+        if (!order || !db) return;
+        // Prevent double cancellation inflating stock
+        if (newStatus === 'cancelado' && order.status === 'cancelado') {
+            setShowCancelModal(false);
+            return;
+        }
+
         setIsUpdating(true);
 
         try {
@@ -116,39 +156,40 @@ export default function OrdersView({ filterByStatus, title, autoOpenOrderId, onM
 
             // CASO REACTIVACIÓN: Pedido CANCELADO se REACTIVA -> Se vuelve a quitar stock
             if (order.status === 'cancelado' && newStatus !== 'cancelado') {
-                for (const item of order.items) {
-                    const productSnap = await getDoc(doc(db, "products", item.id));
+                const stockNeeds = await resolveStockAdjustments(order.items);
+                for (const [productId, neededQty] of stockNeeds.entries()) {
+                    const productSnap = await getDoc(doc(db, "products", productId));
+                    if (!productSnap.exists()) continue;
                     const currentStock = productSnap.data()?.stock || 0;
-                    if (currentStock < item.quantity) {
+                    if (currentStock < neededQty) {
                         useAlertStore.getState().showAlert(
                             "Stock Insuficiente",
-                            `No hay stock suficiente de ${item.name} para reactivar este pedido.`,
+                            `No hay stock suficiente de ${productSnap.data()?.name || productId} para reactivar este pedido.`,
                             "error"
                         );
                         setIsUpdating(false);
                         return;
                     }
-                }
-
-                order.items.forEach(item => {
-                    const productRef = doc(db, "products", item.id);
-                    batch.update(productRef, {
-                        stock: increment(-item.quantity)
+                    batch.update(doc(db, "products", productId), {
+                        stock: increment(-neededQty)
                     });
-                });
+                }
             }
 
             // CASO CANCELACIÓN
             if (newStatus === 'cancelado') {
-                order.items.forEach(item => {
-                    const productRef = doc(db, "products", item.id);
-                    batch.update(productRef, {
-                        stock: increment(item.quantity)
-                    });
-                });
+                const stockReturns = await resolveStockAdjustments(order.items);
+                for (const [productId, returnQty] of stockReturns.entries()) {
+                    const productSnap = await getDoc(doc(db, "products", productId));
+                    if (productSnap.exists()) {
+                        batch.update(doc(db, "products", productId), {
+                            stock: increment(returnQty)
+                        });
+                    }
+                }
                 batch.update(orderRef, {
                     status: 'cancelado',
-                    cancelReason: cancelReason
+                    cancelReason: cancelReason || ''
                 });
             } else if (newStatus === 'despachado') {
                 batch.update(orderRef, {
@@ -161,24 +202,30 @@ export default function OrdersView({ filterByStatus, title, autoOpenOrderId, onM
 
             await batch.commit();
 
-            // Enviar notificación
+            // Enviar notificación autenticada con token de staff
             if (order.userEmail) {
+                const idToken = await auth?.currentUser?.getIdToken().catch(() => null);
                 const payload: any = {
                     to: order.userEmail,
                     userName: order.userName,
                     orderId: order.id,
                     customerId: order.customerId,
                     status: newStatus,
-                    shippingMethod: order.shippingMethod // Add this line
+                    shippingMethod: order.shippingMethod
                 };
-                if (newStatus === 'cancelado') payload.reason = cancelReason;
-                if (newStatus === 'despachado') payload.trackingNumber = trackingNumber;
+                if (newStatus === 'cancelado') payload.reason = cancelReason || '';
+                if (newStatus === 'despachado') payload.trackingNumber = trackingNumber || '';
 
-                fetch('/.netlify/functions/notifications', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                }).catch(console.error);
+                if (idToken) {
+                    fetch('/.netlify/functions/notifications', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${idToken}`
+                        },
+                        body: JSON.stringify(payload)
+                    }).catch(console.error);
+                }
             }
 
             if (selectedOrder?.id === orderId) {
@@ -236,7 +283,8 @@ export default function OrdersView({ filterByStatus, title, autoOpenOrderId, onM
         const order = orders.find(o => o.id === orderToCancel);
         if (!order) return cancelReason;
 
-        const supportLink = " Si necesitas ayuda, contáctanos aquí: https://wa.me/584129157564";
+        const supportPhone = appConfig.contact.whatsapp.replace(/\D/g, '');
+        const supportLink = ` Si necesitas ayuda, contáctanos aquí: https://wa.me/${supportPhone}`;
 
         switch (cancelOption) {
             case 1:

@@ -45,7 +45,7 @@ interface Props {
 }
 
 export default function OrderFlow({ data }: Props) {
-    const { items, addToCart, addPromotionToCart, removeFromCart, updateQuantity } = useCartStore();
+    const { items, addToCart, addPromotionToCart, removeFromCart, updateQuantity, clearCart } = useCartStore();
     const { user } = useAuthStore();
     const [step, setStep] = useState(1);
     const [showSuccess, setShowSuccess] = useState(false);
@@ -537,9 +537,6 @@ export default function OrderFlow({ data }: Props) {
             }
         }
 
-        localStorage.setItem('lastNathikasOrder', currentOrderHash);
-        setIsDuplicateConfirmed(false); // Reset for next time
-
         // Clean number for link (remove spaces, symbols)
         const businessPhone = appConfig.contact.whatsapp.replace(/\D/g, '');
 
@@ -678,6 +675,11 @@ export default function OrderFlow({ data }: Props) {
 
                 const isBackorder = data.isBackorder;
 
+                // Save duplicate guard and clear cart ONLY after backend confirms the order
+                localStorage.setItem('lastNathikasOrder', currentOrderHash);
+                setIsDuplicateConfirmed(false);
+                clearCart();
+
                 // 4. Preparar mensaje de WhatsApp con aviso de backorder
                 if (isBackorder) {
                     message += `\n⚠️ *AVISO DE PRODUCCIÓN:*\nEste pedido incluye productos en producción. Será atendido en las próximas 24-48 horas.`;
@@ -694,7 +696,7 @@ export default function OrderFlow({ data }: Props) {
 
                 // 6. Open WhatsApp (Delayed)
                 setTimeout(() => {
-                    window.open(`https://wa.me/${businessPhone}?text=${encodedMessage}`, '_blank');
+                    window.open(`https://wa.me/${businessPhone}?text=${encodedMessage}`, '_blank', 'noopener,noreferrer');
                 }, 3000);
 
                 // Si ya está logueado (no anónimo), sincronizamos perfil por si cambió algo

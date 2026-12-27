@@ -35,7 +35,7 @@ export default function UserOrdersModal({ isOpen, onClose }: UserOrdersModalProp
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
-        if (!isOpen || !user || !user.uid) return;
+        if (!isOpen || !user || !user.uid || !db) return;
 
         setLoading(true);
         // Query orders where customerId == current user uid

@@ -125,7 +125,12 @@ export default function SettingsView() {
         // Load Global Settings
         const loadSettings = async () => {
             try {
-                const settingsDoc = await getDoc(doc(db, "settings", "global"));
+                const [settingsDoc, privateDoc] = await Promise.all([
+                    getDoc(doc(db, "settings", "global")),
+                    user?.role === 'administrator'
+                        ? getDoc(doc(db, "settings", "private")).catch(() => null)
+                        : Promise.resolve(null)
+                ]);
                 // Default settings definition
                 const defaultSettings: GlobalSettings = {
                     pagoMovil: { bank: '0102 - Banco de Venezuela', phone: '0414-1234567', id: '12345678' },
@@ -154,6 +159,7 @@ export default function SettingsView() {
                 if (settingsDoc.exists()) {
                     // Merge defaults with existing data to ensure all structure exists (Deep merge for notifications)
                     const data = settingsDoc.data() as Partial<GlobalSettings>;
+                    const privateData = privateDoc && privateDoc.exists() ? (privateDoc.data() as Partial<GlobalSettings>) : null;
                     const mergedSettings = {
                         ...defaultSettings,
                         ...data,
@@ -164,12 +170,13 @@ export default function SettingsView() {
                         // Ensure other nested objects are also safe if they exist partially
                         pagoMovil: { ...defaultSettings.pagoMovil, ...(data.pagoMovil || {}) },
                         discounts: { ...defaultSettings.discounts, ...(data.discounts || {}) },
-                        bot: { ...defaultSettings.bot, ...(data.bot || {}) }
+                        bot: { ...defaultSettings.bot, ...(privateData?.bot || data.bot || {}) }
                     };
                     setSettings(mergedSettings);
                 } else {
                     setSettings(defaultSettings);
-                    await setDoc(doc(db, "settings", "global"), defaultSettings);
+                    const { bot: _privateBot, ...publicDefaults } = defaultSettings;
+                    await setDoc(doc(db, "settings", "global"), publicDefaults);
                 }
             } catch (err) {
                 console.error("Error loading settings:", err);
@@ -221,7 +228,11 @@ export default function SettingsView() {
         if (!settings || !db) return;
         setSaving(true);
         try {
-            await setDoc(doc(db, "settings", "global"), settings);
+            const { bot, ...publicSettings } = settings;
+            await setDoc(doc(db, "settings", "global"), publicSettings);
+            if (user?.role === 'administrator') {
+                await setDoc(doc(db, "settings", "private"), { bot }, { merge: true });
+            }
             showAlert("¡Éxito!", "Configuraciones guardadas correctamente.", "success");
         } catch (err) {
             console.error("Error saving settings:", err);

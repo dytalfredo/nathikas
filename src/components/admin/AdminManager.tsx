@@ -27,7 +27,7 @@ export default function AdminManager() {
 
     return (
         <>
-            {user ? (
+            {user && !user.isAnonymous ? (
                 ['administrator', 'asistente', 'vendedor', 'puntoDeVenta'].includes(user.role || '') ? (
                     <Dashboard />
                 ) : (

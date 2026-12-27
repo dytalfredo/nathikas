@@ -24,12 +24,12 @@ export const initAuth = () => {
 
         if (user) {
             try {
-                // Si es anónimo, no buscamos rol en Firestore ni escuchamos cambios
+                // Si es anónimo, asignamos rol 'customer' (nunca un rol de staff)
                 if (user.isAnonymous) {
                     useAuthStore.getState().setUser({
                         uid: user.uid,
                         email: null,
-                        role: 'vendedor' as UserRole,
+                        role: 'customer',
                         isAnonymous: true
                     });
                     return;

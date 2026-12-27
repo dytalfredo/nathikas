@@ -130,6 +130,90 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
             <link href={fontsHref} rel="stylesheet" />
         </noscript>
         {enablePWA && pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+
+        {/* Force one-time cache & Service Worker refresh for visitors returning from an older deployment */}
+        <script is:inline>
+            (function () {
+                var SITE_CACHE_VERSION = "nathika-2026-v2";
+                var VERSION_KEY = "nathikas_site_version";
+                var RELOAD_GUARD_KEY = "nathikas_cache_reloaded_" + SITE_CACHE_VERSION;
+
+                try {
+                    var prevVersion = localStorage.getItem(VERSION_KEY);
+                    var hasSW = "serviceWorker" in navigator;
+
+                    if (hasSW) {
+                        var reloading = false;
+                        navigator.serviceWorker.addEventListener("controllerchange", function () {
+                            if (reloading || sessionStorage.getItem(RELOAD_GUARD_KEY)) return;
+                            reloading = true;
+                            sessionStorage.setItem(RELOAD_GUARD_KEY, "1");
+                            window.location.reload();
+                        });
+                    }
+
+                    if (prevVersion !== SITE_CACHE_VERSION) {
+                        localStorage.setItem(VERSION_KEY, SITE_CACHE_VERSION);
+
+                        var tasks = [];
+                        var hadStaleState = false;
+
+                        if ("caches" in window) {
+                            tasks.push(
+                                caches.keys().then(function (keys) {
+                                    var staleKeys = keys.filter(function (k) {
+                                        return (
+                                            k.indexOf("workbox-precache") === 0 ||
+                                            k === "nathikas-images-v1" ||
+                                            k.indexOf("nathikas-pages-v1") === 0
+                                        );
+                                    });
+                                    if (staleKeys.length > 0) hadStaleState = true;
+                                    return Promise.all(
+                                        staleKeys.map(function (k) {
+                                            return caches.delete(k);
+                                        })
+                                    );
+                                })
+                            );
+                        }
+
+                        if (hasSW) {
+                            tasks.push(
+                                navigator.serviceWorker.getRegistrations().then(function (regs) {
+                                    return Promise.all(
+                                        regs.map(function (reg) {
+                                            var scriptUrl =
+                                                (reg.active && reg.active.scriptURL) ||
+                                                (reg.waiting && reg.waiting.scriptURL) ||
+                                                (reg.installing && reg.installing.scriptURL) ||
+                                                "";
+                                            // Keep Firebase Cloud Messaging SW intact; update/refresh app SW
+                                            if (scriptUrl.indexOf("firebase-messaging-sw") !== -1) {
+                                                return Promise.resolve();
+                                            }
+                                            hadStaleState = true;
+                                            return reg.update().catch(function () {});
+                                        })
+                                    );
+                                })
+                            );
+                        }
+
+                        if (tasks.length > 0) {
+                            Promise.all(tasks).then(function () {
+                                if (hadStaleState && !sessionStorage.getItem(RELOAD_GUARD_KEY)) {
+                                    sessionStorage.setItem(RELOAD_GUARD_KEY, "1");
+                                    window.location.reload();
+                                }
+                            });
+                        }
+                    }
+                } catch (e) {
+                    // Fail silently if storage or caches are restricted
+                }
+            })();
+        </script>
     </head>
     <body class={bodyClass}>
         <!-- ... loader ... -->

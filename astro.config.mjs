@@ -54,16 +54,31 @@ export default defineConfig({
                 ],
             },
             workbox: {
-                globPatterns: ["**/*.{js,css,html,ico,svg}"],
+                skipWaiting: true,
+                clientsClaim: true,
+                cleanupOutdatedCaches: true,
+                globPatterns: ["**/*.{js,css,ico,svg}"],
                 globIgnores: ["**/probar/**", "**/nuevas/**", "**/influencer/**"],
                 navigateFallback: null,
                 maximumFileSizeToCacheInBytes: 5242880, // 5MB
                 runtimeCaching: [
                     {
+                        urlPattern: ({ request }) => request.mode === "navigate",
+                        handler: "NetworkFirst",
+                        options: {
+                            cacheName: "nathikas-pages-v2",
+                            networkTimeoutSeconds: 4,
+                            expiration: {
+                                maxEntries: 20,
+                                maxAgeSeconds: 60 * 60 * 24,
+                            },
+                        },
+                    },
+                    {
                         urlPattern: ({ request }) => request.destination === "image",
                         handler: "CacheFirst",
                         options: {
-                            cacheName: "nathikas-images-v1",
+                            cacheName: "nathikas-images-v2",
                             expiration: {
                                 maxEntries: 80,
                                 maxAgeSeconds: 60 * 60 * 24 * 365,

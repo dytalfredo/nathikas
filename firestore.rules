@@ -16,28 +16,38 @@ service cloud.firestore {
     }
 
     // PERFILES DE USUARIO
+    // Los usuarios solo pueden crearse a sí mismos como 'customer' (sin escalación de privilegios)
+    // y nunca pueden modificar su propio campo 'role'.
     match /users/{userId} {
       allow read: if request.auth != null && (request.auth.uid == userId || isStaff());
-      allow write: if request.auth != null && request.auth.uid == userId && (
-        !('role' in request.resource.data) || 
-        resource.data.role == request.resource.data.role ||
-        !exists(/databases/$(database)/documents/users/$(userId))
-      );
+      allow create: if request.auth != null &&
+        request.auth.uid == userId &&
+        (!('role' in request.resource.data) || request.resource.data.role == 'customer');
+      allow update: if request.auth != null &&
+        request.auth.uid == userId &&
+        (!('role' in request.resource.data) || request.resource.data.role == resource.data.role);
+      allow delete: if hasAdminRole('administrator');
     }
 
     // PRODUCTOS (Inventario)
+    // Solo administrator crea, elimina o cambia precios/config; el staff operativo solo puede ajustar stock.
     match /products/{productId} {
       allow read: if true;
-      allow create, update, delete: if hasAdminRole('administrator');
+      allow create, delete: if hasAdminRole('administrator');
+      allow update: if hasAdminRole('administrator') || (
+        isStaff() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['stock'])
+      );
     }
 
     // PEDIDOS (Orders)
+    // Solo el backend (Netlify Function con Admin SDK) crea pedidos.
+    // Los clientes solo pueden LEER sus propios pedidos, nunca modificarlos.
     match /orders/{orderId} {
-      // El backend (Netlify Function con Admin SDK) es el único que crea pedidos
-      allow create: if false; 
-      allow read, update: if request.auth != null && (
+      allow create: if false;
+      allow read: if request.auth != null && (
         isStaff() || resource.data.customerId == request.auth.uid
       );
+      allow update: if isStaff();
       allow delete: if hasAdminRole('administrator');
     }
 
@@ -49,9 +59,13 @@ service cloud.firestore {
       allow delete: if hasAdminRole('administrator');
     }
 
-    // CONFIGURACIONES GLOBALES
+    // CONFIGURACIONES GLOBALES Y SECRETOS PRIVADOS
+    match /settings/private {
+      allow read, write: if hasAdminRole('administrator');
+    }
+
     match /settings/{settingId} {
-      allow read: if true;
+      allow read: if settingId != 'private';
       allow write: if hasAdminRole('administrator');
     }
 
@@ -59,7 +73,10 @@ service cloud.firestore {
     match /pickup_points/{pointId} {
       allow read: if true;
       allow create, delete: if hasAdminRole('administrator');
-      allow update: if hasAdminRole('administrator') || hasAdminRole('puntoDeVenta');
+      allow update: if hasAdminRole('administrator') || (
+        hasAdminRole('puntoDeVenta') &&
+        get(/databases/$(database)/documents/users/$(request.auth.uid)).data.pickupId == pointId
+      );
     }
 
     // PROMOCIONES
