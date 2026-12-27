@@ -405,17 +405,21 @@ const HibiscusLogoMark = React.memo(function HibiscusLogoMark({
     );
 });
 
-/** Airy editorial photo interlude with art-directed desktop & mobile WebP crops */
+/** Airy editorial photo interlude with art-directed desktop & mobile WebP crops and optional die-cut sticker */
 const SectionPhotoBreak = React.memo(function SectionPhotoBreak({
     desktopSrc,
     mobileSrc,
     alt,
     bgClass = 'bg-linear-to-b from-[#FAFDFC] via-[#EDF9F7] to-[#EAF8F6]',
+    stickerSrc,
+    stickerAlt,
 }: {
     desktopSrc: string;
     mobileSrc: string;
     alt: string;
     bgClass?: string;
+    stickerSrc?: string;
+    stickerAlt?: string;
 }) {
     return (
         <div className={`w-full py-10 sm:py-14 lg:py-16 ${bgClass}`}>
@@ -447,6 +451,22 @@ const SectionPhotoBreak = React.memo(function SectionPhotoBreak({
                             </picture>
                         </div>
                     </div>
+
+                    {stickerSrc && (
+                        <motion.img
+                            src={stickerSrc}
+                            alt={stickerAlt || 'Sticker de Nathika'}
+                            width={281}
+                            height={680}
+                            loading="lazy"
+                            decoding="async"
+                            initial={{ opacity: 0, y: 18, scale: 0.9, rotate: 9 }}
+                            whileInView={{ opacity: 1, y: 0, scale: 1, rotate: 4 }}
+                            viewport={REVEAL_ONCE}
+                            transition={{ duration: 0.68, delay: 0.16, ease: EASE_SOFT }}
+                            className="pointer-events-none select-none absolute -bottom-5 right-2 sm:-bottom-8 sm:-right-4 lg:-bottom-10 lg:-right-6 z-20 w-[108px] sm:w-[146px] lg:w-[172px] h-auto drop-shadow-[0_14px_22px_rgba(14,46,56,0.32)]"
+                        />
+                    )}
                 </motion.div>
             </div>
         </div>
@@ -1326,6 +1346,8 @@ export default function InfluencerLanding(_props: Props) {
                 mobileSrc="/influencer/opt/break-paddle-mobile.webp"
                 alt="Nathika remando en paddleboard sobre el mar turquesa"
                 bgClass="bg-linear-to-b from-[#FAFDFC] via-[#EFFAF8] to-[#EAF8F6]"
+                stickerSrc="/influencer/opt/sticker-nathika-barco.webp"
+                stickerAlt="Sticker troquelado de Nathika sonriendo en la playa"
             />
 
             {/* =================================================================
