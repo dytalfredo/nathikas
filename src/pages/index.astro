@@ -7,8 +7,14 @@ import appData from "../data/app-config.json";
 <Layout 
     title="Soy Nathika | Lifestyle, Sport & Travelling" 
     description="Más allá de crear contenido, creo comunidades. Estrategia, guionismo, dirección creativa, edición y métricas para marcas que buscan impacto real."
+    favicon="/influencer/favicon-flor.svg"
+    bodyClass="bg-[#F4FBFA] text-[#223045] min-h-screen relative"
     showLoading={false}
     enablePWA={false}
+    enableAppRuntime={false}
+    editorialFonts={true}
+    preloadHeroMobile="/nuevas/playanathikas.webp"
+    preloadHeroDesktop="/nuevas/playanathikas.webp"
 >
     <InfluencerLanding client:load data={appData} />
 </Layout>

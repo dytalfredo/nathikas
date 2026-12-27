@@ -12,8 +12,14 @@ interface Props {
     description?: string;
     image?: string;
     type?: string;
+    favicon?: string;
+    bodyClass?: string;
     showLoading?: boolean;
     enablePWA?: boolean;
+    enableAppRuntime?: boolean;
+    editorialFonts?: boolean;
+    preloadHeroMobile?: string;
+    preloadHeroDesktop?: string;
 }
 
 const {
@@ -21,9 +27,25 @@ const {
     description = appData.seo.defaultDescription,
     image = appData.seo.defaultImage,
     type = "website",
+    favicon = "/images/logo.webp",
+    bodyClass = "bg-[#FDF6E3] text-[#3E2723] min-h-screen relative",
     showLoading = true,
     enablePWA = false,
+    enableAppRuntime = true,
+    editorialFonts = false,
+    preloadHeroMobile,
+    preloadHeroDesktop,
 } = Astro.props;
+
+const faviconType = favicon.endsWith(".svg")
+    ? "image/svg+xml"
+    : favicon.endsWith(".png")
+      ? "image/png"
+      : "image/webp";
+
+const fontsHref = editorialFonts
+    ? "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
+    : "https://fonts.googleapis.com/css2?family=Chicle&family=Nunito:wght@300;400;600;700;800&display=swap";
 
 const canonicalURL = new URL(Astro.url.pathname, appData.seo.url);
 const resolvedImage = new URL(image, appData.seo.url).toString();
@@ -34,11 +56,44 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/webp" href="/images/logo.webp" />
+        <link rel="icon" type={faviconType} href={favicon} />
         <meta name="generator" content={Astro.generator} />
         <link rel="canonical" href={canonicalURL} />
         <title>{title}</title>
         <meta name="description" content={description} />
+
+        {preloadHeroMobile && preloadHeroMobile === preloadHeroDesktop ? (
+            <link
+                rel="preload"
+                as="image"
+                href={preloadHeroMobile}
+                type="image/webp"
+                fetchpriority="high"
+            />
+        ) : (
+            <>
+                {preloadHeroMobile && (
+                    <link
+                        rel="preload"
+                        as="image"
+                        href={preloadHeroMobile}
+                        type="image/webp"
+                        media="(max-width: 639px)"
+                        fetchpriority="high"
+                    />
+                )}
+                {preloadHeroDesktop && (
+                    <link
+                        rel="preload"
+                        as="image"
+                        href={preloadHeroDesktop}
+                        type="image/webp"
+                        media="(min-width: 640px)"
+                        fetchpriority="high"
+                    />
+                )}
+            </>
+        )}
 
         {/* Open Graph / Facebook / WhatsApp */}
         <meta property="og:type" content={type} />
@@ -56,36 +111,34 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
         <meta property="twitter:image" content={resolvedImage} />
 
         {/* Performance Optimizations - Preconnects */}
-        <link rel="preconnect" href="https://nathikas.firebaseapp.com" />
-        <link rel="preconnect" href="https://www.transparenttextures.com" />
+        {enableAppRuntime && (
+            <>
+                <link rel="preconnect" href="https://nathikas.firebaseapp.com" />
+                <link rel="preconnect" href="https://www.transparenttextures.com" />
+            </>
+        )}
 
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
-            href="https://fonts.googleapis.com/css2?family=Chicle&family=Nunito:wght@300;400;600;700;800&display=swap"
+            href={fontsHref}
             rel="stylesheet"
             media="print"
             onload="this.media='all'"
         />
         <noscript>
-            <link
-                href="https://fonts.googleapis.com/css2?family=Chicle&family=Nunito:wght@300;400;600;700;800&display=swap"
-                rel="stylesheet"
-            />
+            <link href={fontsHref} rel="stylesheet" />
         </noscript>
-        {pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
+        {enablePWA && pwaInfo && <Fragment set:html={pwaInfo.webManifest.linkTag} />}
     </head>
-    <body class="bg-[#FDF6E3] text-[#3E2723] min-h-screen relative">
+    <body class={bodyClass}>
         <!-- ... loader ... -->
 
         {showLoading && <LoadingScreen client:only="react" />}
-        <CustomAlert client:only="react" />
-        <AuthInitializer client:only="react" />
-        <InstallPWA client:only="react" />
-        <div
-            id="main-content"
-            class="transition-opacity duration-700 ease-in-out"
-        >
+        {enableAppRuntime && <CustomAlert client:only="react" />}
+        {enableAppRuntime && <AuthInitializer client:only="react" />}
+        {enablePWA && <InstallPWA client:only="react" />}
+        <div id="main-content">
             <slot />
         </div>
     </body>

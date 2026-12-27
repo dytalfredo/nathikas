@@ -54,9 +54,26 @@ export default defineConfig({
                 ],
             },
             workbox: {
-                globPatterns: ["**/*.{js,css,html,ico,png,svg,webp}"],
+                globPatterns: ["**/*.{js,css,html,ico,svg}"],
+                globIgnores: ["**/probar/**", "**/nuevas/**", "**/influencer/**"],
                 navigateFallback: null,
-                maximumFileSizeToCacheInBytes: 10485760, // 10MB
+                maximumFileSizeToCacheInBytes: 5242880, // 5MB
+                runtimeCaching: [
+                    {
+                        urlPattern: ({ request }) => request.destination === "image",
+                        handler: "CacheFirst",
+                        options: {
+                            cacheName: "nathikas-images-v1",
+                            expiration: {
+                                maxEntries: 80,
+                                maxAgeSeconds: 60 * 60 * 24 * 365,
+                            },
+                            cacheableResponse: {
+                                statuses: [0, 200],
+                            },
+                        },
+                    },
+                ],
             },
         }),
     ],

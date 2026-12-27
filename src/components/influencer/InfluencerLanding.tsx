@@ -15,7 +15,7 @@ import {
     VolumeX,
     Check,
     TrendingUp,
-    Heart,
+    Eye,
     Users,
     Film,
     MapPin,
@@ -33,6 +33,7 @@ interface Props {
 
 const EASE_SOFT: [number, number, number, number] = [0.16, 1, 0.3, 1];
 const SPRING_TACTILE = { type: 'spring' as const, stiffness: 120, damping: 20 };
+const REVEAL_ONCE = { once: true, amount: 0.12 } as const;
 
 const WHATSAPP_NUMBER = '584128919386';
 
@@ -45,9 +46,9 @@ const NAV_LINKS = [
 ];
 
 const HERO_QUICK_STATS = [
-    { value: '+250K', label: 'Cuentas alcanzadas' },
-    { value: '1.8M', label: 'Vistas en Reels' },
-    { value: '65%', label: 'Comunidad Venezuela' },
+    { value: '13.5M', label: 'Visualizaciones · 60 días' },
+    { value: '5.0M', label: 'Espectadores únicos' },
+    { value: '112.7K', label: 'Seguidores totales' },
 ];
 
 const BIO_PILLARS = [
@@ -123,45 +124,48 @@ const BIO_PILLARS = [
 
 const KPI_METRICS = [
     {
-        id: 'reach',
-        label: 'Cuentas alcanzadas',
-        value: '+250K',
-        sublabel: 'Alcance orgánico · 30 días',
+        id: 'views',
+        label: 'Visualizaciones',
+        value: '13.5M',
+        sublabel: '13,510,727 totales · 60 días',
         icon: TrendingUp,
     },
     {
-        id: 'interactions',
-        label: 'Interacciones',
-        value: '32.4K',
-        sublabel: 'Likes, comentarios y guardados',
-        icon: Heart,
-    },
-    {
-        id: 'followers',
-        label: 'Seguidores netos',
-        value: '+8,250',
-        sublabel: 'Crecimiento mensual activo',
-        icon: Users,
+        id: 'viewers',
+        label: 'Espectadores',
+        value: '5.0M',
+        sublabel: '5,042,675 únicos · 60 días',
+        icon: Eye,
     },
     {
         id: 'reels',
-        label: 'Reproducciones Reels',
-        value: '1.8M',
-        sublabel: 'Retención en formato vertical',
+        label: 'Vistas en Reels',
+        value: '9.6M',
+        sublabel: '+ 3M Historias · 927K Posts',
         icon: Film,
+    },
+    {
+        id: 'followers',
+        label: 'Seguidores',
+        value: '112.7K',
+        sublabel: '+2,558 netos · últimos 30 días',
+        icon: Users,
     },
 ];
 
 const AGE_GROUPS = [
-    { range: '18 – 24 años', pct: 52, width: '78%' },
-    { range: '25 – 34 años', pct: 35, width: '54%' },
-    { range: 'Otros rangos', pct: 13, width: '24%' },
+    { range: '18 – 24 años', pct: '15.3%', width: '39%', tier: 'mid' as const },
+    { range: '25 – 34 años', pct: '31.5%', width: '82%', tier: 'primary' as const },
+    { range: '35 – 44 años', pct: '25.8%', width: '67%', tier: 'secondary' as const },
+    { range: '45 – 54 años', pct: '17.8%', width: '46%', tier: 'mid' as const },
+    { range: 'Otros (13–17 / 55+)', pct: '9.6%', width: '25%', tier: 'light' as const },
 ];
 
 const INTERNATIONAL_COUNTRIES = [
-    { name: 'Colombia', tag: 'LATAM' },
-    { name: 'Estados Unidos', tag: 'NORTEAMÉRICA' },
-    { name: 'España', tag: 'EUROPA' },
+    { name: 'México', pct: '16.9%' },
+    { name: 'Estados Unidos', pct: '10.1%' },
+    { name: 'Colombia', pct: '9.7%' },
+    { name: 'Argentina', pct: '4.4%' },
 ];
 
 const SERVICES_LIST = [
@@ -235,7 +239,7 @@ const PORTFOLIO_REELS = [
     {
         id: '01',
         src: '/videos/videonati1.mp4',
-        poster: '/probar/IMG_2869.jpg',
+        poster: '/influencer/opt/reel-poster-1.webp',
         category: 'Lifestyle & Vibe',
         title: 'Conexión sin filtros',
         meta: 'Reel editorial · 01',
@@ -243,7 +247,7 @@ const PORTFOLIO_REELS = [
     {
         id: '02',
         src: '/videos/videonati2.mp4',
-        poster: '/probar/IMG_4419.jpg',
+        poster: '/influencer/opt/reel-poster-2.webp',
         category: 'Sport & Agua',
         title: 'Comunidad en movimiento',
         meta: 'Storytelling · 02',
@@ -251,7 +255,7 @@ const PORTFOLIO_REELS = [
     {
         id: '03',
         src: '/videos/videonati1.mp4#t=4',
-        poster: '/probar/IMG_2702.jpg',
+        poster: '/influencer/opt/reel-poster-3.webp',
         category: 'Eventos & Marcas',
         title: 'Energía que contagia',
         meta: 'Formato vertical · 03',
@@ -259,7 +263,7 @@ const PORTFOLIO_REELS = [
     {
         id: '04',
         src: '/videos/chamoybol.mp4',
-        poster: '/probar/IMG_1307.jpg',
+        poster: '/influencer/opt/reel-poster-4.webp',
         category: 'Dirección Creativa',
         title: 'Sabor & autenticidad',
         meta: 'Campaña marca · 04',
@@ -267,7 +271,7 @@ const PORTFOLIO_REELS = [
     {
         id: '05',
         src: '/videos/videonati2.mp4#t=3',
-        poster: '/probar/IMG_4167.jpg',
+        poster: '/influencer/opt/reel-poster-5.webp',
         category: 'Travelling',
         title: 'Explorando el mundo',
         meta: 'On the road · 05',
@@ -288,7 +292,7 @@ const INFLUENCER_FAQS = [
     {
         question: '¿En qué redes publicas y también creas contenido UGC?',
         answer:
-            'Podemos activar la campaña directamente en mis canales principales (Instagram, TikTok, YouTube y Facebook) para llegar a mi comunidad, o producir piezas UGC exclusivas para que tu marca las utilice en sus redes y pauta publicitaria.',
+            'Podemos activar la campaña directamente en mis canales principales (Instagram, TikTok y Facebook) para llegar a mi comunidad, o producir piezas UGC exclusivas para que tu marca las utilice en sus redes y pauta publicitaria.',
     },
     {
         question: '¿Con qué tipo de marcas y sectores colaboras?',
@@ -303,7 +307,7 @@ const INFLUENCER_FAQS = [
     {
         question: '¿Trabajas con marcas fuera de Venezuela?',
         answer:
-            'Sí. El 65% de mi comunidad principal se concentra en Venezuela y cuento con un 35% de alcance internacional activo en Colombia, Estados Unidos y España, trabajando con marcas locales e internacionales.',
+            'Sí. El 31.5% de mi audiencia principal se concentra en Venezuela y el 68.5% corresponde a alcance internacional activo —encabezado por México (16.9%), Estados Unidos (10.1%), Colombia (9.7%) y Argentina (4.4%), con un 97.3% de público hispanohablante—, trabajando con marcas locales e internacionales.',
     },
 ];
 
@@ -320,40 +324,107 @@ const SubtleHibiscusContour = React.memo(function SubtleHibiscusContour({
             aria-hidden="true"
             className={`pointer-events-none select-none ${className}`}
         >
-            <g stroke="#1D8E84" strokeWidth="1.2" strokeOpacity="0.22">
-                <path d="M110 110 C92 78, 102 36, 126 34 C150 32, 152 72, 110 110 Z" />
-                <path d="M110 110 C142 94, 184 106, 184 130 C184 154, 144 152, 110 110 Z" />
-                <path d="M110 110 C126 144, 114 186, 90 186 C66 186, 68 146, 110 110 Z" />
-                <path d="M110 110 C76 124, 36 112, 36 88 C36 64, 76 66, 110 110 Z" />
-                <path d="M110 110 C78 86, 60 50, 78 36 C96 22, 116 62, 110 110 Z" />
-                <path d="M110 110 C124 88, 140 74, 156 58" strokeDasharray="3 4" />
-                <circle cx="159" cy="55" r="3" />
-                <circle cx="110" cy="110" r="5" fill="#B8ECE7" fillOpacity="0.45" />
+            <g stroke="#1D8E84" strokeWidth="1.35" strokeOpacity="0.28">
+                <path
+                    d="M110 110 C92 78, 102 36, 126 34 C150 32, 152 72, 110 110 Z"
+                    fill="#BCECE7"
+                    fillOpacity="0.22"
+                />
+                <path
+                    d="M110 110 C142 94, 184 106, 184 130 C184 154, 144 152, 110 110 Z"
+                    fill="#BCECE7"
+                    fillOpacity="0.18"
+                />
+                <path
+                    d="M110 110 C126 144, 114 186, 90 186 C66 186, 68 146, 110 110 Z"
+                    fill="#BCECE7"
+                    fillOpacity="0.22"
+                />
+                <path
+                    d="M110 110 C76 124, 36 112, 36 88 C36 64, 76 66, 110 110 Z"
+                    fill="#BCECE7"
+                    fillOpacity="0.18"
+                />
+                <path
+                    d="M110 110 C78 86, 60 50, 78 36 C96 22, 116 62, 110 110 Z"
+                    fill="#BCECE7"
+                    fillOpacity="0.2"
+                />
+                {/* Delicate inner petal veins */}
+                <path d="M110 110 C114 84, 119 66, 124 52" strokeOpacity="0.18" />
+                <path d="M110 110 C136 113, 154 120, 166 126" strokeOpacity="0.18" />
+                <path d="M110 110 C106 136, 100 154, 94 168" strokeOpacity="0.18" />
+                <path d="M110 110 C84 106, 66 99, 54 92" strokeOpacity="0.18" />
+                <path d="M110 110 C96 88, 88 70, 82 54" strokeOpacity="0.18" />
+                {/* Signature hibiscus stamen */}
+                <path d="M110 110 C124 88, 140 74, 156 58" strokeDasharray="3 4" strokeOpacity="0.35" />
+                <circle cx="159" cy="55" r="3.2" fill="#87D1E8" fillOpacity="0.4" />
+                <circle cx="152" cy="52" r="2" fill="#1D8E84" fillOpacity="0.3" />
+                <circle cx="162" cy="63" r="2" fill="#1D8E84" fillOpacity="0.3" />
+                <circle cx="110" cy="110" r="5.5" fill="#B8ECE7" fillOpacity="0.55" />
             </g>
         </svg>
     );
 });
 
-/** Airy editorial photo interlude placed cleanly between sections */
+/** Brand hibiscus flower emblem used as header/footer logo (matches favicon-flor.svg) */
+const HibiscusLogoMark = React.memo(function HibiscusLogoMark({
+    className = 'w-9 h-9',
+}: {
+    className?: string;
+}) {
+    return (
+        <svg
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+            className={`shrink-0 ${className}`}
+        >
+            <rect
+                x="2"
+                y="2"
+                width="60"
+                height="60"
+                rx="18"
+                fill="#D4F4F0"
+                stroke="#1D8E84"
+                strokeOpacity="0.22"
+                strokeWidth="2"
+            />
+            <g stroke="#1D8E84" strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round">
+                <path d="M32 32 C26 22, 29 10, 36.5 9.5 C44 9, 44.5 21, 32 32 Z" fill="#FFFFFF" fillOpacity="0.94" />
+                <path d="M32 32 C41.5 27, 54 30.5, 54 38 C54 45.5, 42 44.5, 32 32 Z" fill="#FFFFFF" fillOpacity="0.9" />
+                <path d="M32 32 C37 42, 33.5 54.5, 26 54.5 C18.5 54.5, 19.5 42.5, 32 32 Z" fill="#FFFFFF" fillOpacity="0.94" />
+                <path d="M32 32 C22 36.5, 10 32.5, 10 25.5 C10 18.5, 22 19, 32 32 Z" fill="#FFFFFF" fillOpacity="0.9" />
+                <path d="M32 32 C22.5 25, 17 14, 22.5 10 C28 6, 34 18, 32 32 Z" fill="#FFFFFF" fillOpacity="0.92" />
+                <path d="M32 32 C37 25.5, 41.5 21, 46 16.5" stroke="#15756D" strokeWidth="1.8" />
+                <circle cx="47.2" cy="15.3" r="2.2" fill="#2CA3CE" stroke="#15756D" strokeWidth="1.3" />
+                <circle cx="32" cy="32" r="3.4" fill="#1D8E84" stroke="#FFFFFF" strokeWidth="1.2" />
+            </g>
+        </svg>
+    );
+});
+
+/** Airy editorial photo interlude with art-directed desktop & mobile WebP crops */
 const SectionPhotoBreak = React.memo(function SectionPhotoBreak({
-    src,
+    desktopSrc,
+    mobileSrc,
     alt,
-    objectPosition = 'object-center',
     bgClass = 'bg-linear-to-b from-[#FAFDFC] via-[#EDF9F7] to-[#EAF8F6]',
 }: {
-    src: string;
+    desktopSrc: string;
+    mobileSrc: string;
     alt: string;
-    objectPosition?: string;
     bgClass?: string;
 }) {
     return (
         <div className={`w-full py-10 sm:py-14 lg:py-16 ${bgClass}`}>
             <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
                 <motion.div
-                    initial={{ opacity: 0, y: 22 }}
+                    initial={{ opacity: 0, y: 18 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.75, ease: EASE_SOFT }}
+                    viewport={REVEAL_ONCE}
+                    transition={{ duration: 0.65, ease: EASE_SOFT }}
                     className="relative max-w-[920px] mx-auto"
                 >
                     <div
@@ -361,18 +432,459 @@ const SectionPhotoBreak = React.memo(function SectionPhotoBreak({
                         className="absolute -inset-2.5 sm:-inset-4 rounded-[2.4rem] sm:rounded-[2.8rem] bg-linear-to-br from-[#C8F2ED]/85 via-[#DFF7F5]/80 to-[#D6EFFA]/85 border border-white/80 -z-10"
                     />
                     <div className="rounded-[2rem] sm:rounded-[2.35rem] bg-white p-2.5 sm:p-3 shadow-[0_24px_60px_-26px_rgba(29,142,132,0.28)] border border-white">
-                        <div className="aspect-[4/5] sm:aspect-[4/3] lg:aspect-[16/10] rounded-[1.55rem] sm:rounded-[1.85rem] overflow-hidden bg-[#DCF4F1]">
-                            <img
-                                src={src}
-                                alt={alt}
-                                loading="lazy"
-                                className={`w-full h-full object-cover ${objectPosition}`}
-                            />
+                        <div className="aspect-[4/5] sm:aspect-[16/10] rounded-[1.55rem] sm:rounded-[1.85rem] overflow-hidden bg-[#DCF4F1]">
+                            <picture className="block w-full h-full">
+                                <source media="(min-width: 640px)" srcSet={desktopSrc} type="image/webp" />
+                                <img
+                                    src={mobileSrc}
+                                    alt={alt}
+                                    width={840}
+                                    height={1050}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-cover object-center"
+                                />
+                            </picture>
                         </div>
                     </div>
                 </motion.div>
             </div>
         </div>
+    );
+});
+
+/** Viewport-aware Reel video player: defers MP4 download until near viewport and pauses offscreen for silky 60fps scroll */
+const LazyReelVideo = React.memo(function LazyReelVideo({
+    src,
+    poster,
+    isUnmuted,
+}: {
+    src: string;
+    poster: string;
+    isUnmuted: boolean;
+}) {
+    const videoRef = useRef<HTMLVideoElement>(null);
+    const [shouldLoad, setShouldLoad] = useState(false);
+
+    useEffect(() => {
+        const el = videoRef.current;
+        if (!el) return;
+
+        const observer = new IntersectionObserver(
+            ([entry]) => {
+                if (entry.isIntersecting) {
+                    setShouldLoad(true);
+                    el.play().catch(() => undefined);
+                } else {
+                    el.pause();
+                }
+            },
+            { rootMargin: '240px 0px', threshold: 0.1 }
+        );
+
+        observer.observe(el);
+        return () => observer.disconnect();
+    }, []);
+
+    useEffect(() => {
+        const el = videoRef.current;
+        if (!el) return;
+        el.muted = !isUnmuted;
+        if (isUnmuted) {
+            setShouldLoad(true);
+            el.play().catch(() => undefined);
+        }
+    }, [isUnmuted]);
+
+    return (
+        <video
+            ref={videoRef}
+            src={shouldLoad ? src : undefined}
+            poster={poster}
+            loop
+            muted={!isUnmuted}
+            playsInline
+            preload="none"
+            className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+        />
+    );
+});
+
+interface CatalogHotspot {
+    id: string;
+    brand: string;
+    category: string;
+    product: string;
+    image: string;
+    urlLabel: string;
+    x: string;
+    y: string;
+}
+
+const MOTO_CATALOG_HOTSPOTS: CatalogHotspot[] = [
+    {
+        id: 'bandana',
+        brand: 'Solare Silk',
+        category: 'Accesorio',
+        product: 'Pañuelo de Seda Brisa Nocturna',
+        image: '/influencer/opt/catalog-bandana.webp',
+        urlLabel: 'solaresilk.com',
+        x: '42%',
+        y: '24%',
+    },
+    {
+        id: 'body',
+        brand: 'Aura Sport',
+        category: 'Indumentaria',
+        product: 'Body con Tirantes Coral Pulse',
+        image: '/influencer/opt/catalog-body.webp',
+        urlLabel: 'aurasport.ve',
+        x: '48%',
+        y: '43%',
+    },
+    {
+        id: 'pantalon',
+        brand: 'Terra Nomad',
+        category: 'Streetwear',
+        product: 'Pantalón Cargo Militar Expedición 04',
+        image: '/influencer/opt/catalog-pantalon.webp',
+        urlLabel: 'terranomad.co',
+        x: '59%',
+        y: '61%',
+    },
+    {
+        id: 'moto',
+        brand: 'Kora Motors',
+        category: 'Vehículo',
+        product: 'Cuatrimoto ATV KD200 Playera',
+        image: '/influencer/opt/catalog-moto.webp',
+        urlLabel: 'koramotors.com',
+        x: '20%',
+        y: '67%',
+    },
+];
+
+const InteractiveMotoPostcard = React.memo(function InteractiveMotoPostcard() {
+    const [selectedId, setSelectedId] = useState<string>(MOTO_CATALOG_HOTSPOTS[0].id);
+    const [mobileOpen, setMobileOpen] = useState(false);
+
+    const selectedSpot =
+        MOTO_CATALOG_HOTSPOTS.find((spot) => spot.id === selectedId) ?? MOTO_CATALOG_HOTSPOTS[0];
+    const mobileSpot = mobileOpen ? selectedSpot : null;
+
+    useEffect(() => {
+        if (!mobileOpen) return;
+        const handleKeyDown = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') {
+                setMobileOpen(false);
+            }
+        };
+        window.addEventListener('keydown', handleKeyDown);
+        return () => window.removeEventListener('keydown', handleKeyDown);
+    }, [mobileOpen]);
+
+    return (
+        <section
+            id="catalogo-interactivo"
+            className="relative py-16 sm:py-22 lg:py-26 bg-linear-to-b from-[#F4FBFA] via-[#F7FCFB] to-[#FAFDFC] overflow-hidden"
+        >
+            <SubtleHibiscusContour className="pointer-events-none absolute -right-14 -top-8 w-44 h-44 sm:w-64 sm:h-64 -rotate-12 opacity-45" />
+
+            <div className="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 lg:px-10">
+                {/* Epic Editorial Section Title (No mini-titles, big & expressive on mobile and desktop) */}
+                <motion.div
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={REVEAL_ONCE}
+                    transition={{ duration: 0.65, ease: EASE_SOFT }}
+                    className="mb-10 sm:mb-12 lg:mb-14 max-w-3xl"
+                >
+                    <h2 className="text-[2.5rem] sm:text-5xl lg:text-[3.45rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.05]">
+                        Toda marca tiene una{' '}
+                        <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
+                            aventura que contar.
+                        </span>
+                    </h2>
+                    <p className="mt-4 text-base sm:text-lg lg:text-xl text-[#4E6178] leading-relaxed max-w-2xl">
+                        Desde moda y accesorios hasta vehículos o experiencias: explora cada detalle en la foto y mira cómo cualquier producto cobra vida de forma natural.
+                    </p>
+                </motion.div>
+
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-14 items-center">
+                    {/* Left Column: Clean Borderless Interactive Photo + Only @nathika._ Below */}
+                    <motion.figure
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.72, ease: EASE_SOFT }}
+                        className="lg:col-span-6 relative max-w-[540px] lg:max-w-none w-full mx-auto"
+                    >
+                        <div
+                            onClick={() => setMobileOpen(false)}
+                            className="relative aspect-[3/4] rounded-[1.55rem] overflow-hidden bg-[#123B58] shadow-[0_22px_54px_-22px_rgba(22,42,58,0.28)]"
+                        >
+                            <img
+                                src="/nuevas/motonathikas.webp"
+                                alt="Nathika sobre cuatrimoto bajo el cielo azul abierto"
+                                width={2427}
+                                height={3242}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-cover select-none"
+                            />
+
+                            {/* Subtle deep-sky top veil for crisp cursive contrast */}
+                            <div
+                                aria-hidden="true"
+                                className="pointer-events-none absolute inset-x-0 top-0 h-[26%] bg-linear-to-b from-[#041E3A]/34 via-[#062B50]/12 to-transparent"
+                            />
+
+                            {/* Animated Cursive Postcard Text placed cleanly in the upper open blue sky */}
+                            <div className="pointer-events-none select-none absolute inset-x-5 top-3.5 sm:inset-x-8 sm:top-5 z-10 text-left">
+                                <motion.p
+                                    initial={{ opacity: 0, y: 12 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={REVEAL_ONCE}
+                                    transition={{ duration: 0.72, delay: 0.14, ease: EASE_SOFT }}
+                                    className="font-postcard-script font-bold text-[1.85rem] sm:text-[2.65rem] text-white leading-[1.04] drop-shadow-[0_4px_18px_rgba(4,24,48,0.52)]"
+                                >
+                                    Sin guiones,
+                                </motion.p>
+                                <motion.p
+                                    initial={{ opacity: 0, y: 14 }}
+                                    whileInView={{ opacity: 1, y: 0 }}
+                                    viewport={REVEAL_ONCE}
+                                    transition={{ duration: 0.78, delay: 0.28, ease: EASE_SOFT }}
+                                    className="font-postcard-script font-semibold text-[1.85rem] sm:text-[2.65rem] text-[#EAFFFD] leading-[1.06] drop-shadow-[0_4px_18px_rgba(4,24,48,0.52)]"
+                                >
+                                    solo aventura real.
+                                </motion.p>
+                            </div>
+
+                            {/* Subtle, Non-Invasive Interactive Catalog Hotspot Circles */}
+                            {MOTO_CATALOG_HOTSPOTS.map((spot) => {
+                                const isSelected = selectedId === spot.id;
+                                const isActiveMobile = mobileOpen && isSelected;
+                                return (
+                                    <div
+                                        key={spot.id}
+                                        style={{ left: spot.x, top: spot.y }}
+                                        className="absolute -translate-x-1/2 -translate-y-1/2 z-20 group"
+                                    >
+                                        <button
+                                            type="button"
+                                            aria-label={`Ver ${spot.product} de ${spot.brand}`}
+                                            aria-pressed={isSelected}
+                                            onClick={(event) => {
+                                                event.stopPropagation();
+                                                if (isSelected && mobileOpen) {
+                                                    setMobileOpen(false);
+                                                } else {
+                                                    setSelectedId(spot.id);
+                                                    setMobileOpen(true);
+                                                }
+                                            }}
+                                            className="relative p-2.5 -m-2.5 flex items-center justify-center cursor-pointer focus:outline-none group/btn"
+                                        >
+                                            <span
+                                                aria-hidden="true"
+                                                className={`pointer-events-none absolute w-7 h-7 sm:w-8 sm:h-8 rounded-full bg-[#9EE4DD]/38 animate-ping [animation-duration:3.2s] ${isSelected ? 'lg:hidden' : ''
+                                                    } ${isActiveMobile ? 'hidden' : ''}`}
+                                            />
+
+                                            <span
+                                                className={`relative w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center transition-all duration-200 group-focus-visible/btn:ring-2 group-focus-visible/btn:ring-[#1D8E84] group-focus-visible/btn:ring-offset-1 ${isSelected
+                                                    ? `${isActiveMobile
+                                                        ? 'bg-[#1D8E84]/92 border border-white/95 text-white shadow-[0_0_0_3px_rgba(158,228,221,0.45)] scale-110'
+                                                        : 'bg-white/72 border border-white/95 text-[#1D8E84] shadow-[0_3px_10px_rgba(12,34,48,0.28)]'
+                                                    } lg:bg-[#1D8E84]/92 lg:border-white/95 lg:text-white lg:shadow-[0_0_0_3px_rgba(158,228,221,0.45)] lg:scale-110`
+                                                    : 'bg-white/72 border border-white/95 text-[#1D8E84] shadow-[0_3px_10px_rgba(12,34,48,0.28)] group-hover/btn:scale-115 group-hover/btn:bg-white/92'
+                                                    }`}
+                                            >
+                                                {isActiveMobile ? (
+                                                    <>
+                                                        <X size={11} strokeWidth={2.5} className="lg:hidden" />
+                                                        <span className="hidden lg:block w-1.5 h-1.5 rounded-full bg-white" />
+                                                    </>
+                                                ) : isSelected ? (
+                                                    <span className="w-2 h-2 rounded-full bg-[#1D8E84] lg:w-1.5 lg:h-1.5 lg:bg-white" />
+                                                ) : (
+                                                    <span className="w-2 h-2 rounded-full bg-[#1D8E84]" />
+                                                )}
+                                            </span>
+                                        </button>
+
+                                        {/* Subtle desktop hover tag */}
+                                        {!isSelected && (
+                                            <span className="pointer-events-none hidden lg:block absolute left-1/2 -translate-x-1/2 -top-8 whitespace-nowrap px-2.5 py-0.5 rounded-full bg-white/92 border border-[#BCECE7] text-[#223045] text-[11px] font-medium shadow-[0_6px_16px_-6px_rgba(22,42,58,0.25)] opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200">
+                                                {spot.brand}
+                                            </span>
+                                        )}
+                                    </div>
+                                );
+                            })}
+
+                            {/* Mobile / Tablet In-Photo Product Popover Card — Always Bottom so Nathika's face stays unobstructed */}
+                            <AnimatePresence mode="wait">
+                                {mobileSpot && (
+                                    <motion.div
+                                        key={mobileSpot.id}
+                                        initial={{ opacity: 0, y: 12, scale: 0.97 }}
+                                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                                        exit={{ opacity: 0, y: 8, scale: 0.97 }}
+                                        transition={SPRING_TACTILE}
+                                        onClick={(event) => event.stopPropagation()}
+                                        className="lg:hidden absolute inset-x-3 sm:inset-x-4 bottom-3 sm:bottom-4 z-30"
+                                    >
+                                        <div className="rounded-[1.35rem] bg-white/96 border border-[#BCECE7] p-2.5 sm:p-3.5 shadow-[0_22px_50px_-14px_rgba(22,42,58,0.38)] flex items-center gap-3 sm:gap-4">
+                                            <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-[1rem] overflow-hidden bg-[#EDF9F7] border border-[#1D8E84]/14 shrink-0">
+                                                <img
+                                                    src={mobileSpot.image}
+                                                    alt={`${mobileSpot.product} — ${mobileSpot.brand}`}
+                                                    width={520}
+                                                    height={520}
+                                                    decoding="async"
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            </div>
+
+                                            <div className="min-w-0 flex-1">
+                                                <div className="flex items-start justify-between gap-2">
+                                                    <span className="text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#1D8E84]">
+                                                        {mobileSpot.brand} · {mobileSpot.category}
+                                                    </span>
+                                                    <button
+                                                        type="button"
+                                                        aria-label="Cerrar tarjeta de producto"
+                                                        onClick={() => setMobileOpen(false)}
+                                                        className="w-7 h-7 rounded-full bg-[#F3FBFA] hover:bg-[#E5F7F5] text-[#52667A] hover:text-[#1D8E84] flex items-center justify-center shrink-0 transition-colors cursor-pointer"
+                                                    >
+                                                        <X size={14} strokeWidth={2.2} />
+                                                    </button>
+                                                </div>
+
+                                                <h3 className="text-sm sm:text-base font-semibold text-[#223045] leading-snug mt-0.5">
+                                                    {mobileSpot.product}
+                                                </h3>
+
+                                                <span
+                                                    aria-disabled="true"
+                                                    className="mt-2.5 inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#E5F7F5] border border-[#1D8E84]/20 text-[#156962] text-xs sm:text-sm font-medium cursor-default select-none"
+                                                >
+                                                    <span>{mobileSpot.urlLabel}</span>
+                                                    <ArrowUpRight size={14} strokeWidth={2} className="opacity-70" />
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+                        </div>
+
+                        {/* Only @nathika._ cleanly below the photo — zero surrounding decoration */}
+                        <figcaption className="pt-3 px-1 flex items-center justify-start">
+                            <a
+                                href="https://www.instagram.com/nathika._/"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="font-pastel-serif italic text-lg sm:text-xl text-[#1D8E84] hover:text-[#156962] leading-none transition-colors"
+                            >
+                                @nathika._
+                            </a>
+                        </figcaption>
+                    </motion.figure>
+
+                    {/* Right Column (Desktop): Spacious Interactive Product & Brand Showcase */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 24 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.72, delay: 0.08, ease: EASE_SOFT }}
+                        className="hidden lg:flex lg:col-span-6 flex-col gap-5"
+                    >
+                        <div className="rounded-[1.85rem] bg-white border border-[#BCECE7]/85 p-6 xl:p-7 shadow-[0_22px_54px_-26px_rgba(29,142,132,0.22)]">
+                            <AnimatePresence mode="wait">
+                                <motion.div
+                                    key={selectedSpot.id}
+                                    initial={{ opacity: 0, y: 10 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    exit={{ opacity: 0, y: -8 }}
+                                    transition={{ duration: 0.28, ease: EASE_SOFT }}
+                                >
+                                    {/* Large Crisp Cropped Product + Fictional Brand Logo */}
+                                    <div className="w-full max-w-[350px] xl:max-w-[380px] mx-auto aspect-square rounded-[1.35rem] overflow-hidden bg-[#EDF9F7] border border-[#1D8E84]/12">
+                                        <img
+                                            src={selectedSpot.image}
+                                            alt={`${selectedSpot.product} — ${selectedSpot.brand}`}
+                                            width={520}
+                                            height={520}
+                                            decoding="async"
+                                            className="w-full h-full object-cover"
+                                        />
+                                    </div>
+
+                                    {/* Product Details & Brand Link */}
+                                    <div className="mt-5 flex items-end justify-between gap-4">
+                                        <div className="min-w-0">
+                                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#1D8E84]">
+                                                {selectedSpot.brand} · {selectedSpot.category}
+                                            </p>
+                                            <h3 className="text-xl xl:text-2xl font-semibold text-[#223045] leading-snug mt-1">
+                                                {selectedSpot.product}
+                                            </h3>
+                                        </div>
+
+                                        <span
+                                            aria-disabled="true"
+                                            className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 rounded-full bg-[#E5F7F5] border border-[#1D8E84]/20 text-[#156962] text-sm font-medium cursor-default select-none"
+                                        >
+                                            <span>{selectedSpot.urlLabel}</span>
+                                            <ArrowUpRight size={15} strokeWidth={2} className="opacity-70" />
+                                        </span>
+                                    </div>
+                                </motion.div>
+                            </AnimatePresence>
+                        </div>
+
+                        {/* 4-Piece Interactive Thumbnail Strip Synced With Photo Hotspots */}
+                        <div className="grid grid-cols-4 gap-3">
+                            {MOTO_CATALOG_HOTSPOTS.map((spot) => {
+                                const isSelected = selectedId === spot.id;
+                                return (
+                                    <button
+                                        key={spot.id}
+                                        type="button"
+                                        onClick={() => setSelectedId(spot.id)}
+                                        className={`group rounded-[1.15rem] p-2 bg-white border text-left transition-all duration-200 cursor-pointer ${isSelected
+                                            ? 'border-[#1D8E84] ring-2 ring-[#9EE4DD]/75 shadow-[0_12px_26px_-14px_rgba(29,142,132,0.45)]'
+                                            : 'border-[#223045]/8 opacity-75 hover:opacity-100 hover:border-[#8AD7CF]'
+                                            }`}
+                                    >
+                                        <div className="aspect-square rounded-[0.8rem] overflow-hidden bg-[#EDF9F7]">
+                                            <img
+                                                src={spot.image}
+                                                alt={spot.brand}
+                                                width={520}
+                                                height={520}
+                                                loading="lazy"
+                                                decoding="async"
+                                                className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-300"
+                                            />
+                                        </div>
+                                        <p
+                                            className={`mt-2 text-xs font-medium truncate text-center transition-colors ${isSelected ? 'text-[#156962]' : 'text-[#52667A]'
+                                                }`}
+                                        >
+                                            {spot.brand}
+                                        </p>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </motion.div>
+                </div>
+            </div>
+        </section>
     );
 });
 
@@ -390,7 +902,6 @@ export default function InfluencerLanding(_props: Props) {
 
     const selectorRef = useRef<HTMLDivElement>(null);
     const reelsScrollerRef = useRef<HTMLDivElement>(null);
-    const videoRefs = useRef<(HTMLVideoElement | null)[]>([]);
 
     useEffect(() => {
         const handleOutsideClick = (event: MouseEvent) => {
@@ -401,16 +912,6 @@ export default function InfluencerLanding(_props: Props) {
         document.addEventListener('mousedown', handleOutsideClick);
         return () => document.removeEventListener('mousedown', handleOutsideClick);
     }, []);
-
-    useEffect(() => {
-        videoRefs.current.forEach((video, idx) => {
-            if (!video) return;
-            video.muted = unmutedVideoIdx !== idx;
-            if (unmutedVideoIdx === idx) {
-                video.play().catch(() => undefined);
-            }
-        });
-    }, [unmutedVideoIdx]);
 
     const scrollReels = (direction: 'prev' | 'next') => {
         const el = reelsScrollerRef.current;
@@ -471,14 +972,12 @@ export default function InfluencerLanding(_props: Props) {
                ================================================================= */}
             <header className="sticky top-0 z-40 w-full backdrop-blur-xl bg-[#F4FBFA]/82 border-b border-[#223045]/7">
                 <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 h-[72px] flex items-center justify-between gap-4">
-                    {/* Brand Wordmark */}
+                    {/* Brand Wordmark with Hibiscus SVG Logo */}
                     <a
                         href="#hero"
                         className="flex items-center gap-2.5 group focus:outline-none"
                     >
-                        <span className="w-8 h-8 rounded-full bg-linear-to-br from-[#B8ECE7] via-[#8ADFD8] to-[#74CBE6] border border-white shadow-[0_4px_14px_rgba(29,142,132,0.2)] flex items-center justify-center">
-                            <span className="w-2.5 h-2.5 rounded-full bg-white/95" />
-                        </span>
+                        <HibiscusLogoMark className="w-9 h-9 transition-transform duration-300 group-hover:rotate-12" />
                         <span className="font-pastel-serif text-[1.75rem] leading-none tracking-tight text-[#223045]">
                             Nathika<span className="text-[#1D8E84]">.</span>
                         </span>
@@ -536,32 +1035,33 @@ export default function InfluencerLanding(_props: Props) {
                             transition={{ duration: 0.28, ease: EASE_SOFT }}
                             className="md:hidden overflow-hidden border-t border-[#223045]/8 bg-[#F4FBFA]/98 backdrop-blur-xl"
                         >
-                            <div className="px-5 py-6 flex flex-col gap-1">
+                            <div className="px-6 py-6 flex flex-col gap-0.5">
                                 {NAV_LINKS.map((link) => (
                                     <a
                                         key={link.href}
                                         href={link.href}
                                         onClick={() => setMenuOpen(false)}
-                                        className="py-3 text-base font-medium text-[#223045] hover:text-[#1D8E84] border-b border-[#223045]/6 transition-colors"
+                                        className="py-3.5 font-pastel-serif text-[2rem] leading-[1.1] tracking-[-0.01em] text-[#223045] hover:text-[#1D8E84] border-b border-[#223045]/8 flex items-center justify-between transition-colors"
                                     >
-                                        {link.label}
+                                        <span>{link.label}</span>
+                                        <ArrowUpRight size={18} strokeWidth={1.6} className="text-[#1D8E84]/60" />
                                     </a>
                                 ))}
 
-                                <div className="pt-5 flex flex-col gap-3">
+                                <div className="pt-6 flex flex-col gap-3">
                                     <a
                                         href="#cotizar"
                                         onClick={() => setMenuOpen(false)}
-                                        className="w-full py-3.5 px-5 rounded-full bg-[#1D8E84] text-white text-base font-medium text-center flex items-center justify-center gap-2"
+                                        className="w-full py-4 px-5 rounded-full bg-[#1D8E84] text-white text-[1.0625rem] font-medium text-center flex items-center justify-center gap-2 shadow-[0_12px_24px_-10px_rgba(29,142,132,0.5)]"
                                     >
                                         <span>Cotizar campaña</span>
-                                        <ArrowUpRight size={16} strokeWidth={1.8} />
+                                        <ArrowUpRight size={17} strokeWidth={1.8} />
                                     </a>
                                     <a
                                         href="/tienda"
-                                        className="w-full py-3.5 px-5 rounded-full bg-white border border-[#223045]/10 text-[#223045] text-base font-medium text-center flex items-center justify-center gap-2"
+                                        className="w-full py-4 px-5 rounded-full bg-white border border-[#223045]/10 text-[#223045] text-[1.0625rem] font-medium text-center flex items-center justify-center gap-2"
                                     >
-                                        <ShoppingBag size={16} strokeWidth={1.7} />
+                                        <ShoppingBag size={17} strokeWidth={1.7} />
                                         <span>Ir a la tienda de gomitas</span>
                                     </a>
                                 </div>
@@ -572,43 +1072,126 @@ export default function InfluencerLanding(_props: Props) {
             </header>
 
             {/* =================================================================
-                SECTION 1: ASYMMETRIC SOFT PASTEL HERO
+                SECTION 1: POSTAL HERO + SOBRE NATHIKA (FUSIONADOS)
                ================================================================= */}
             <section
                 id="hero"
-                className="relative w-full min-h-[calc(100dvh-72px)] flex items-center py-12 sm:py-16 lg:py-20 overflow-hidden"
+                className="relative w-full py-8 sm:py-14 lg:py-20 bg-linear-to-b from-[#F4FBFA] via-[#F7FCFB] to-[#FAFDFC] overflow-x-clip"
             >
-                {/* Soft pastel aqua & coastal sky ambient washes (inspired directly by Nathika's rashguard) */}
-                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-                    <div className="absolute -top-24 -left-24 w-[480px] h-[480px] rounded-full bg-[#B9EEE8]/55 blur-[100px]" />
-                    <div className="absolute top-1/3 right-[-120px] w-[520px] h-[520px] rounded-full bg-[#BCE7F7]/48 blur-[110px]" />
-                    <div className="absolute -bottom-32 left-1/3 w-[440px] h-[440px] rounded-full bg-[#DCF6F2]/70 blur-[95px]" />
-                </div>
+                {/* Soft pastel aqua & coastal sky ambient wash (pure CSS radial-gradient, zero GPU blur cost) */}
+                <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 pastel-hero-glow" />
 
-                <SubtleHibiscusContour className="hidden lg:block absolute -right-12 top-6 w-64 h-64 opacity-70" />
+                <SubtleHibiscusContour className="absolute -right-12 top-2 w-44 h-44 sm:w-64 sm:h-64 lg:w-72 lg:h-72 opacity-80" />
+                <SubtleHibiscusContour className="absolute -left-14 bottom-6 w-36 h-36 sm:w-52 sm:h-52 rotate-45 opacity-60" />
 
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
-                        {/* Left Column (Asymmetric Editorial Content) */}
+                <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 w-full">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 xl:gap-16 items-start">
+                        {/* FIRST (Top on Mobile, Left Sticky on Desktop): Airy Pastel Caribbean Postcard + Overlapping Inset Portrait */}
                         <motion.div
+                            initial={{ opacity: 0, y: 18 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.72, ease: EASE_SOFT }}
+                            className="lg:col-span-5 lg:sticky lg:top-24 relative"
+                        >
+                            <div className="relative max-w-[500px] mx-auto lg:mx-0">
+                                {/* Soft pastel mint-aqua backdrop frame */}
+                                <div
+                                    aria-hidden="true"
+                                    className="absolute -inset-3 sm:-inset-4 rounded-[2.5rem] bg-linear-to-br from-[#C8F2ED] via-[#DFF7F5] to-[#D6EFFA] border border-white/80 -z-10"
+                                />
+
+                                {/* Main Postcard Frame (preserves exact original 3:4 aspect ratio of playanathikas.webp) */}
+                                <div className="relative rounded-[2.1rem] bg-white p-2.5 sm:p-3 pb-4 sm:pb-4.5 shadow-[0_24px_60px_-24px_rgba(29,142,132,0.28)] border border-white">
+                                    <div className="relative aspect-[3/4] rounded-[1.55rem] overflow-hidden bg-[#DCF4F1]">
+                                        <img
+                                            src="/nuevas/playanathikas.webp"
+                                            alt="Nathika en aguas cristalinas del Caribe sobre tabla de paddleboard"
+                                            width={1512}
+                                            height={2016}
+                                            {...({ fetchpriority: 'high' } as React.ImgHTMLAttributes<HTMLImageElement>)}
+                                            decoding="sync"
+                                            className="w-full h-full object-cover"
+                                        />
+
+                                        {/* Whisper-soft sky veil for crisp editorial postcard legibility */}
+                                        <div
+                                            aria-hidden="true"
+                                            className="pointer-events-none absolute inset-x-0 top-0 h-[40%] bg-linear-to-b from-[#062952]/26 via-[#0A3A70]/10 to-transparent"
+                                        />
+
+                                        {/* Epic Animated Cursive Postcard Typography Placed in the Open Blue Sky */}
+                                        <div className="pointer-events-none select-none absolute inset-x-5 top-5 sm:inset-x-8 sm:top-7 z-10 text-left">
+                                            <motion.p
+                                                initial={{ opacity: 0, y: 12 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                transition={{ duration: 0.72, delay: 0.24, ease: EASE_SOFT }}
+                                                className="font-postcard-script font-bold text-[1.95rem] sm:text-[2.6rem] xl:text-[2.85rem] text-white leading-[1.06] drop-shadow-[0_4px_18px_rgba(6,32,68,0.44)]"
+                                            >
+                                                La aventura empieza
+                                            </motion.p>
+                                            <motion.p
+                                                initial={{ opacity: 0, y: 14 }}
+                                                animate={{ opacity: 1, y: 0 }}
+                                                transition={{ duration: 0.78, delay: 0.38, ease: EASE_SOFT }}
+                                                className="font-postcard-script font-semibold text-[1.95rem] sm:text-[2.6rem] xl:text-[2.85rem] text-[#EAFFFD] leading-[1.08] mt-0.5 drop-shadow-[0_4px_18px_rgba(6,32,68,0.44)]"
+                                            >
+                                                cuando se comparte.
+                                            </motion.p>
+                                        </div>
+                                    </div>
+
+                                    {/* Subtle Postcard Mat Footer Strip */}
+                                    <div className="pt-3 sm:pt-3.5 px-2.5 flex items-center justify-start">
+                                        <a
+                                            href="https://www.instagram.com/nathika._/"
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="font-pastel-serif italic text-lg sm:text-xl text-[#1D8E84] hover:text-[#156962] leading-none transition-colors"
+                                        >
+                                            @nathika._
+                                        </a>
+                                    </div>
+                                </div>
+
+                                {/* Secondary Floating Soft Inset Card Kept Intact (Desktop & Tablet) */}
+                                <motion.div
+                                    initial={{ opacity: 0, y: 16 }}
+                                    animate={{ opacity: 1, y: 0 }}
+                                    transition={{ duration: 0.72, delay: 0.3, ease: EASE_SOFT }}
+                                    className="hidden sm:block absolute -right-5 xl:-right-8 bottom-10 w-32 xl:w-40 rounded-[1.45rem] bg-white p-2 shadow-[0_22px_45px_-16px_rgba(34,48,69,0.22)] border border-white z-20"
+                                >
+                                    <div className="aspect-[3/4] rounded-[1.05rem] overflow-hidden bg-[#DCF4F1]">
+                                        <img
+                                            src="/influencer/opt/hero-inset.webp"
+                                            alt="Nathika en retrato lifestyle casual"
+                                            width={380}
+                                            height={506}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover object-center"
+                                        />
+                                    </div>
+                                </motion.div>
+                            </div>
+                        </motion.div>
+
+                        {/* SECOND (Below Postcard on Mobile, Right Column on Desktop): Fused "Hola, soy Nathika" + Bio + CTAs + Quick Stats + Official Channels */}
+                        <motion.div
+                            id="sobre-nathika"
                             initial={{ opacity: 0, y: 20 }}
                             animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.7, ease: EASE_SOFT }}
-                            className="lg:col-span-6 flex flex-col items-start text-left"
+                            transition={{ duration: 0.72, delay: 0.08, ease: EASE_SOFT }}
+                            className="lg:col-span-7 flex flex-col items-start text-left scroll-mt-24 pt-2 lg:pt-1"
                         >
-                            <h1 className="text-[3.25rem] sm:text-[4rem] xl:text-[4.75rem] font-medium text-[#223045] leading-[1.02] tracking-[-0.03em] mb-6">
-                                Soy Nathika,{' '}
-                                <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em] block sm:inline">
+                            <h1 className="text-[2.85rem] sm:text-[3.75rem] xl:text-[4.45rem] font-medium text-[#223045] leading-[1.03] tracking-[-0.03em] mb-7">
+                                Hola, soy Nathika,{' '}
+                                <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em] block">
                                     creadora de comunidades.
                                 </span>
                             </h1>
 
-                            <p className="text-lg sm:text-xl text-[#52647A] leading-relaxed max-w-[52ch] mb-9">
-                                Contenido fresco de lifestyle, deporte y viajes, con estrategias diseñadas a medida para marcas que buscan conectar de forma orgánica con una audiencia real en Venezuela y Latinoamérica.
-                            </p>
-
                             {/* Primary & Secondary Actions */}
-                            <div className="flex flex-wrap items-center gap-3.5 mb-12 w-full sm:w-auto">
+                            <div className="flex flex-wrap items-center gap-3.5 mb-9 w-full sm:w-auto">
                                 <a
                                     href="#cotizar"
                                     className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-full bg-[#1D8E84] hover:bg-[#17776E] text-white text-base font-medium shadow-[0_14px_30px_-12px_rgba(29,142,132,0.55)] transition-all hover:-translate-y-0.5 active:scale-[0.98]"
@@ -627,7 +1210,7 @@ export default function InfluencerLanding(_props: Props) {
                             </div>
 
                             {/* Clean Hairline Quick Metrics Row */}
-                            <div className="w-full max-w-lg pt-7 border-t border-[#223045]/10 grid grid-cols-3 gap-4 sm:gap-8">
+                            <div className="w-full py-7 border-y border-[#223045]/10 grid grid-cols-3 gap-4 sm:gap-8 mb-8">
                                 {HERO_QUICK_STATS.map((stat) => (
                                     <div key={stat.label}>
                                         <p className="text-2xl sm:text-[2rem] font-semibold text-[#223045] tracking-tight tabular-nums leading-none">
@@ -639,181 +1222,97 @@ export default function InfluencerLanding(_props: Props) {
                                     </div>
                                 ))}
                             </div>
-                        </motion.div>
 
-                        {/* Right Column (Airy Pastel Editorial Photo Composition) */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            animate={{ opacity: 1, y: 0 }}
-                            transition={{ duration: 0.85, delay: 0.12, ease: EASE_SOFT }}
-                            className="lg:col-span-6 relative"
-                        >
-                            <div className="relative max-w-[540px] mx-auto lg:ml-auto lg:mr-0">
-                                {/* Soft pastel mint-aqua backdrop card echoing Nathika's rashguard */}
-                                <div
-                                    aria-hidden="true"
-                                    className="absolute -inset-3 sm:-inset-5 rounded-[2.6rem] bg-linear-to-br from-[#C8F2ED] via-[#DFF7F5] to-[#D6EFFA] border border-white/80 -z-10"
-                                />
-
-                                {/* Main Editorial Portrait Frame */}
-                                <div className="relative rounded-[2.1rem] overflow-hidden bg-white p-2.5 sm:p-3 shadow-[0_24px_60px_-24px_rgba(29,142,132,0.28)] border border-white">
-                                    <div className="relative aspect-[4/5] rounded-[1.6rem] overflow-hidden bg-[#DCF4F1]">
-                                        <img
-                                            src="/probar/IMG_2869.jpg"
-                                            alt="Nathika sonriendo frente al mar turquesa bajo cielo despejado"
-                                            className="w-full h-full object-cover object-[50%_58%]"
-                                        />
-                                    </div>
-                                </div>
-
-                                {/* Secondary Floating Soft Inset Card (Desktop & Tablet) */}
-                                <motion.div
-                                    initial={{ opacity: 0, scale: 0.94 }}
-                                    animate={{ opacity: 1, scale: 1 }}
-                                    transition={{ duration: 0.75, delay: 0.28, ease: EASE_SOFT }}
-                                    className="hidden sm:block absolute -left-8 xl:-left-12 bottom-10 w-36 xl:w-44 rounded-[1.45rem] bg-white p-2 shadow-[0_22px_45px_-16px_rgba(34,48,69,0.22)] border border-white"
-                                >
-                                    <div className="aspect-[3/4] rounded-[1.05rem] overflow-hidden bg-[#DCF4F1]">
-                                        <img
-                                            src="/probar/IMG_1307.jpg"
-                                            alt="Nathika en retrato lifestyle casual"
-                                            className="w-full h-full object-cover object-[42%_30%]"
-                                        />
-                                    </div>
-                                </motion.div>
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* =================================================================
-                SECTION 2: SOBRE MÍ — JUSTO DEBAJO DEL HERO
-               ================================================================= */}
-            <section id="sobre-nathika" className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFDFC] border-t border-[#223045]/6">
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
-                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
-                        {/* Primary Column (FIRST on mobile & desktop, right beneath the Hero): Clean Editorial Narrative */}
-                        <div className="lg:col-span-7">
-                            <motion.div
-                                initial={{ opacity: 0, y: 18 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true, amount: 0.25 }}
-                                transition={{ duration: 0.65, ease: EASE_SOFT }}
-                                className="mb-8 sm:mb-10"
-                            >
-                                <h2 className="text-[2.6rem] sm:text-5xl lg:text-[3.5rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.06]">
-                                    Hola, soy{' '}
-                                    <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
-                                        Nathika
-                                    </span>
-                                </h2>
-                            </motion.div>
-
-                            <div className="divide-y divide-[#223045]/10">
+                            {/* Fused Personal Story ("Me llamo Nathalia...") */}
+                            <div className="w-full divide-y divide-[#223045]/10">
                                 {BIO_PILLARS.map((item, index) => (
                                     <motion.div
                                         key={item.index}
-                                        initial={{ opacity: 0, y: 16 }}
+                                        initial={{ opacity: 0, y: 14 }}
                                         whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true, amount: 0.3 }}
+                                        viewport={REVEAL_ONCE}
                                         transition={{
-                                            duration: 0.6,
-                                            delay: index * 0.06,
+                                            duration: 0.55,
+                                            delay: index * 0.05,
                                             ease: EASE_SOFT,
                                         }}
-                                        className="py-5 sm:py-6"
+                                        className="py-4 sm:py-5 first:pt-0"
                                     >
-                                        <p className="text-xl sm:text-[1.45rem] text-[#394A60] leading-[1.42] font-normal">
+                                        <p className="text-lg sm:text-[1.32rem] text-[#394A60] leading-[1.45] font-normal">
                                             {item.content}
                                         </p>
                                     </motion.div>
                                 ))}
                             </div>
 
-                            <div className="mt-9 flex items-center justify-between flex-wrap gap-4 pt-2">
-                                <p className="font-pastel-serif italic text-3xl text-[#1D8E84]">
-                                    — Nathalia &ldquo;Nathika&rdquo;
-                                </p>
-                                <a
-                                    href="#metricas"
-                                    className="inline-flex items-center gap-2 text-base font-medium text-[#223045] hover:text-[#1D8E84] transition-colors"
-                                >
-                                    <span>Explorar métricas y audiencia</span>
-                                    <ArrowRight size={16} strokeWidth={1.75} />
-                                </a>
-                            </div>
-                        </div>
-
-                        {/* Secondary Column: Official Social Channels + Desktop Editorial Accent */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 24 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true, amount: 0.2 }}
-                            transition={{ duration: 0.7, ease: EASE_SOFT }}
-                            className="lg:col-span-5 lg:sticky lg:top-28 space-y-6"
-                        >
-                            {/* Desktop Portrait Accent */}
-                            <div className="hidden lg:block rounded-[1.85rem] overflow-hidden bg-white p-2.5 shadow-[0_20px_48px_-24px_rgba(29,142,132,0.24)] border border-[#223045]/6">
-                                <div className="aspect-[4/4.6] rounded-[1.4rem] overflow-hidden bg-[#DCF4F1]">
-                                    <img
-                                        src="/probar/IMG_2694.jpg"
-                                        alt="Nathika haciendo un corazón en evento de creadores"
-                                        loading="lazy"
-                                        className="w-full h-full object-cover object-[50%_52%]"
-                                    />
+                            {/* Signature + Official Social Channels */}
+                            <div className="w-full mt-9 pt-7 border-t border-[#223045]/10 space-y-6">
+                                <div className="flex items-center justify-between flex-wrap gap-4">
+                                    <p className="font-pastel-serif italic text-3xl text-[#1D8E84]">
+                                        — Nathalia &ldquo;Nathika&rdquo;
+                                    </p>
+                                    <a
+                                        href="#metricas"
+                                        className="inline-flex items-center gap-2 text-base font-medium text-[#223045] hover:text-[#1D8E84] transition-colors"
+                                    >
+                                        <span>Explorar métricas y audiencia</span>
+                                        <ArrowRight size={16} strokeWidth={1.75} />
+                                    </a>
                                 </div>
-                            </div>
 
-                            {/* Clean Social Presence Strip */}
-                            <div className="pastel-surface-card rounded-[1.5rem] p-5 sm:p-6">
-                                <p className="text-sm font-semibold uppercase tracking-[0.14em] text-[#5B6E84] mb-4">
-                                    Canales oficiales
-                                </p>
-                                <div className="grid grid-cols-2 gap-3">
-                                    {[
-                                        {
-                                            name: 'Instagram',
-                                            sub: 'Comunidad',
-                                            href: 'https://instagram.com/nathikas.ve',
-                                        },
-                                        {
-                                            name: 'TikTok',
-                                            sub: 'Alcance viral',
-                                            href: 'https://tiktok.com/@nathikas.ve',
-                                        },
-                                        {
-                                            name: 'YouTube',
-                                            sub: 'Vlogs',
-                                            href: 'https://tiktok.com/@nathikas.ve',
-                                        },
-                                        {
-                                            name: 'Facebook',
-                                            sub: 'Difusión',
-                                            href: 'https://instagram.com/nathikas.ve',
-                                        },
-                                    ].map((social) => (
-                                        <a
-                                            key={social.name}
-                                            href={social.href}
-                                            target="_blank"
-                                            rel="noopener noreferrer"
-                                            className="group rounded-xl px-3.5 py-3 bg-[#F4FBFA] hover:bg-[#DCF4F1] border border-[#223045]/6 transition-colors"
-                                        >
-                                            <div className="flex items-center justify-between">
-                                                <span className="text-sm font-semibold text-[#223045] group-hover:text-[#1D8E84] transition-colors">
-                                                    {social.name}
+                                <div className="pastel-surface-card rounded-[1.5rem] p-4 sm:p-5">
+                                    <p className="text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] text-[#5B6E84] mb-3.5">
+                                        Canales oficiales
+                                    </p>
+                                    <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
+                                        {[
+                                            {
+                                                name: 'Instagram',
+                                                sub: '@nathika._',
+                                                href: 'https://www.instagram.com/nathika._/',
+                                                external: true,
+                                            },
+                                            {
+                                                name: 'TikTok',
+                                                sub: '@nathikajaja',
+                                                href: 'https://www.tiktok.com/@nathikajaja',
+                                                external: true,
+                                            },
+                                            {
+                                                name: 'Facebook',
+                                                sub: '/nathmga',
+                                                href: 'https://www.facebook.com/nathmga/',
+                                                external: true,
+                                            },
+                                            {
+                                                name: 'WhatsApp',
+                                                sub: 'Cotizaciones',
+                                                href: '#cotizar',
+                                                external: false,
+                                            },
+                                        ].map((social) => (
+                                            <a
+                                                key={social.name}
+                                                href={social.href}
+                                                target={social.external ? '_blank' : undefined}
+                                                rel={social.external ? 'noopener noreferrer' : undefined}
+                                                className="group rounded-xl px-3.5 py-3 bg-[#F4FBFA] hover:bg-[#DCF4F1] border border-[#223045]/6 transition-colors"
+                                            >
+                                                <div className="flex items-center justify-between">
+                                                    <span className="text-sm font-semibold text-[#223045] group-hover:text-[#1D8E84] transition-colors">
+                                                        {social.name}
+                                                    </span>
+                                                    <ArrowUpRight
+                                                        size={14}
+                                                        className="text-[#778A9E] group-hover:text-[#1D8E84] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                                    />
+                                                </div>
+                                                <span className="block text-sm text-[#5E7287] mt-0.5 truncate">
+                                                    {social.sub}
                                                 </span>
-                                                <ArrowUpRight
-                                                    size={14}
-                                                    className="text-[#778A9E] group-hover:text-[#1D8E84] transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                                                />
-                                            </div>
-                                            <span className="block text-sm text-[#5E7287] mt-0.5">
-                                                {social.sub}
-                                            </span>
-                                        </a>
-                                    ))}
+                                            </a>
+                                        ))}
+                                    </div>
                                 </div>
                             </div>
                         </motion.div>
@@ -823,9 +1322,9 @@ export default function InfluencerLanding(_props: Props) {
 
             {/* FOTO ENTRE SECCIONES: SOBRE MÍ -> MÉTRICAS */}
             <SectionPhotoBreak
-                src="/probar/IMG_4419.jpg"
+                desktopSrc="/influencer/opt/break-paddle-desktop.webp"
+                mobileSrc="/influencer/opt/break-paddle-mobile.webp"
                 alt="Nathika remando en paddleboard sobre el mar turquesa"
-                objectPosition="object-[50%_50%]"
                 bgClass="bg-linear-to-b from-[#FAFDFC] via-[#EFFAF8] to-[#EAF8F6]"
             />
 
@@ -834,18 +1333,27 @@ export default function InfluencerLanding(_props: Props) {
                ================================================================= */}
             <section
                 id="metricas"
-                className="relative py-16 sm:py-24 lg:py-28 bg-linear-to-b from-[#EAF8F6] via-[#EFFAF9] to-[#F4FBFA]"
+                className="relative py-16 sm:py-24 lg:py-28 bg-linear-to-b from-[#EAF8F6] via-[#EFFAF9] to-[#F4FBFA] overflow-hidden"
             >
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+                <SubtleHibiscusContour className="absolute -left-14 top-6 w-40 h-40 sm:w-60 sm:h-60 rotate-24 opacity-60" />
+                <SubtleHibiscusContour className="absolute -right-16 -bottom-10 w-48 h-48 sm:w-68 sm:h-68 -rotate-18 opacity-65" />
+
+                <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
                     {/* Section Header */}
-                    <div className="mb-10 sm:mb-14">
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.65, ease: EASE_SOFT }}
+                        className="mb-10 sm:mb-14"
+                    >
                         <h2 className="text-[2.6rem] sm:text-5xl lg:text-[3.5rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.05]">
-                            Impacto medible en los{' '}
+                            Impacto medible y{' '}
                             <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
-                                últimos 30 días
+                                resultados reales
                             </span>
                         </h2>
-                    </div>
+                    </motion.div>
 
                     {/* Top KPI Grid (4 Clean Pastel Studio Tiles) */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-6">
@@ -897,7 +1405,7 @@ export default function InfluencerLanding(_props: Props) {
                                     Quién conforma la comunidad
                                 </h3>
                                 <span className="hidden sm:inline-block text-sm font-medium text-[#1B766E]">
-                                    87% entre 18 y 34 años
+                                    72.6% entre 18 y 44 años
                                 </span>
                             </div>
 
@@ -914,7 +1422,7 @@ export default function InfluencerLanding(_props: Props) {
                                                     {group.range}
                                                 </span>
                                                 <span className="font-semibold text-[#223045] tabular-nums">
-                                                    {group.pct}%
+                                                    {group.pct}
                                                 </span>
                                             </div>
                                             <div className="w-full h-3.5 rounded-full bg-[#E6F4F3] overflow-hidden">
@@ -924,14 +1432,16 @@ export default function InfluencerLanding(_props: Props) {
                                                     viewport={{ once: true }}
                                                     transition={{
                                                         duration: 0.85,
-                                                        delay: idx * 0.1,
+                                                        delay: idx * 0.08,
                                                         ease: EASE_SOFT,
                                                     }}
-                                                    className={`h-full rounded-full ${idx === 0
-                                                            ? 'bg-linear-to-r from-[#1D8E84] to-[#3BB6D4]'
-                                                            : idx === 1
-                                                                ? 'bg-linear-to-r from-[#5ECAC0] to-[#7CCCE8]'
-                                                                : 'bg-[#B6E6E1]'
+                                                    className={`h-full rounded-full ${group.tier === 'primary'
+                                                        ? 'bg-linear-to-r from-[#1D8E84] to-[#3BB6D4]'
+                                                        : group.tier === 'secondary'
+                                                            ? 'bg-linear-to-r from-[#45B8AE] to-[#6AC4E3]'
+                                                            : group.tier === 'mid'
+                                                                ? 'bg-linear-to-r from-[#7BD3CB] to-[#98D8EE]'
+                                                                : 'bg-[#C4ECE8]'
                                                         }`}
                                                 />
                                             </div>
@@ -940,38 +1450,49 @@ export default function InfluencerLanding(_props: Props) {
                                 </div>
                             </div>
 
-                            {/* Gender Balance Bar */}
-                            <div className="pt-5 border-t border-[#223045]/8 space-y-3">
-                                <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.12em] text-[#5B6E84]">
-                                    <span>Balance de género</span>
-                                    <span className="text-[#223045] normal-case font-medium text-base">
-                                        65% Mujeres · 35% Hombres
-                                    </span>
+                            {/* Gender Balance Bar + Primary Language */}
+                            <div className="pt-5 border-t border-[#223045]/8 space-y-4">
+                                <div className="space-y-3">
+                                    <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.12em] text-[#5B6E84] gap-2 flex-wrap">
+                                        <span>Balance de género</span>
+                                        <span className="text-[#223045] normal-case font-medium text-base">
+                                            81.8% Hombres · 18.2% Mujeres
+                                        </span>
+                                    </div>
+                                    <div className="flex h-3.5 w-full rounded-full overflow-hidden gap-1">
+                                        <motion.div
+                                            initial={{ width: 0 }}
+                                            whileInView={{ width: '81.8%' }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 0.85, ease: EASE_SOFT }}
+                                            className="h-full rounded-l-full bg-[#1D8E84]"
+                                        />
+                                        <motion.div
+                                            initial={{ width: 0 }}
+                                            whileInView={{ width: '18.2%' }}
+                                            viewport={{ once: true }}
+                                            transition={{ duration: 0.85, delay: 0.1, ease: EASE_SOFT }}
+                                            className="h-full rounded-r-full bg-[#87D1E8]"
+                                        />
+                                    </div>
+                                    <div className="flex items-center gap-6 text-sm text-[#4F6278] flex-wrap">
+                                        <span className="inline-flex items-center gap-2">
+                                            <span className="w-2.5 h-2.5 rounded-full bg-[#1D8E84]" />
+                                            Hombres (81.8%)
+                                        </span>
+                                        <span className="inline-flex items-center gap-2">
+                                            <span className="w-2.5 h-2.5 rounded-full bg-[#87D1E8]" />
+                                            Mujeres (18.2%)
+                                        </span>
+                                    </div>
                                 </div>
-                                <div className="flex h-3.5 w-full rounded-full overflow-hidden gap-1">
-                                    <motion.div
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: '65%' }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 0.85, ease: EASE_SOFT }}
-                                        className="h-full rounded-l-full bg-[#1D8E84]"
-                                    />
-                                    <motion.div
-                                        initial={{ width: 0 }}
-                                        whileInView={{ width: '35%' }}
-                                        viewport={{ once: true }}
-                                        transition={{ duration: 0.85, delay: 0.1, ease: EASE_SOFT }}
-                                        className="h-full rounded-r-full bg-[#87D1E8]"
-                                    />
-                                </div>
-                                <div className="flex items-center gap-6 text-sm text-[#4F6278]">
-                                    <span className="inline-flex items-center gap-2">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-[#1D8E84]" />
-                                        Mujeres (65%)
+
+                                <div className="pt-3.5 border-t border-[#223045]/8 flex items-center justify-between gap-2 flex-wrap text-sm">
+                                    <span className="font-semibold uppercase tracking-[0.12em] text-[#5B6E84]">
+                                        Idioma principal
                                     </span>
-                                    <span className="inline-flex items-center gap-2">
-                                        <span className="w-2.5 h-2.5 rounded-full bg-[#87D1E8]" />
-                                        Hombres (35%)
+                                    <span className="font-medium text-[#223045] text-base">
+                                        97.3% Español · 2.2% Inglés
                                     </span>
                                 </div>
                             </div>
@@ -1003,7 +1524,7 @@ export default function InfluencerLanding(_props: Props) {
                                         Venezuela
                                     </p>
                                     <p className="text-base font-semibold text-[#1D8E84] tabular-nums mt-0.5">
-                                        65% de la audiencia
+                                        31.5% de la audiencia
                                     </p>
                                 </div>
 
@@ -1019,7 +1540,7 @@ export default function InfluencerLanding(_props: Props) {
                             <div className="space-y-3">
                                 <div className="flex items-center justify-between text-sm font-semibold uppercase tracking-[0.12em] text-[#285B59]">
                                     <span>Alcance internacional</span>
-                                    <span className="tabular-nums">35%</span>
+                                    <span className="tabular-nums">68.5%</span>
                                 </div>
 
                                 <div className="space-y-2.5">
@@ -1031,8 +1552,8 @@ export default function InfluencerLanding(_props: Props) {
                                             <span className="text-base font-medium text-[#223045]">
                                                 {country.name}
                                             </span>
-                                            <span className="text-xs font-semibold tracking-[0.12em] text-[#1D8E84] uppercase">
-                                                {country.tag}
+                                            <span className="text-base font-semibold text-[#1D8E84] tabular-nums">
+                                                {country.pct}
                                             </span>
                                         </div>
                                     ))}
@@ -1043,11 +1564,11 @@ export default function InfluencerLanding(_props: Props) {
                 </div>
             </section>
 
-            {/* FOTO ENTRE SECCIONES: MÉTRICAS -> SERVICIOS */}
+            {/* FOTO ENTRE SECCIONES: MÉTRICAS -> SERVICIOS (motonathikas2 recortada para escritorio y móvil) */}
             <SectionPhotoBreak
-                src="/probar/IMG_2957.jpg"
-                alt="Nathika sonriendo frente al espejo en marco aqua pastel"
-                objectPosition="object-[50%_46%]"
+                desktopSrc="/influencer/opt/break-moto-desktop.webp"
+                mobileSrc="/influencer/opt/break-moto-mobile.webp"
+                alt="Nathika sobre cuatrimoto en salinas al atardecer"
                 bgClass="bg-linear-to-b from-[#F4FBFA] via-[#F7FCFB] to-[#FAFDFC]"
             />
 
@@ -1056,11 +1577,20 @@ export default function InfluencerLanding(_props: Props) {
                ================================================================= */}
             <section
                 id="servicios"
-                className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFDFC]"
+                className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFDFC] overflow-hidden"
             >
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+                <SubtleHibiscusContour className="absolute -right-14 top-4 w-44 h-44 sm:w-64 sm:h-64 rotate-15 opacity-60" />
+                <SubtleHibiscusContour className="hidden sm:block absolute -left-16 bottom-8 w-52 h-52 -rotate-30 opacity-50" />
+
+                <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
                     {/* Header */}
-                    <div className="max-w-2xl mb-12 sm:mb-16">
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.65, ease: EASE_SOFT }}
+                        className="max-w-2xl mb-12 sm:mb-16"
+                    >
                         <h2 className="text-[2.6rem] sm:text-5xl lg:text-[3.5rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.05]">
                             Relájate tú, que yo{' '}
                             <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
@@ -1070,7 +1600,7 @@ export default function InfluencerLanding(_props: Props) {
                         <p className="mt-4 text-base sm:text-lg text-[#52647A] leading-relaxed">
                             Puedes contratar un servicio puntual o delegar la campaña completa de principio a fin.
                         </p>
-                    </div>
+                    </motion.div>
 
                     {/* 2-Column Clean Pastel Grid (3 rows x 2 cols) */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-5 lg:gap-6">
@@ -1141,9 +1671,9 @@ export default function InfluencerLanding(_props: Props) {
 
             {/* FOTO ENTRE SECCIONES: SERVICIOS -> REELS */}
             <SectionPhotoBreak
-                src="/probar/IMG_2702.jpg"
+                desktopSrc="/influencer/opt/break-creahub-desktop.webp"
+                mobileSrc="/influencer/opt/break-creahub-mobile.webp"
                 alt="Nathika como creadora invitada en evento CreaHub"
-                objectPosition="object-[50%_58%]"
                 bgClass="bg-linear-to-b from-[#FAFDFC] via-[#F4FBFA] to-[#F2FBFA]"
             />
 
@@ -1152,11 +1682,20 @@ export default function InfluencerLanding(_props: Props) {
                ================================================================= */}
             <section
                 id="reels-carousel"
-                className="relative py-16 sm:py-24 lg:py-28 bg-linear-to-b from-[#F2FBFA] via-[#E9F7F6] to-[#F4FBFA]"
+                className="relative py-16 sm:py-24 lg:py-28 bg-linear-to-b from-[#F2FBFA] via-[#E9F7F6] to-[#F4FBFA] overflow-hidden"
             >
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+                <SubtleHibiscusContour className="absolute -left-12 top-6 w-40 h-40 sm:w-56 sm:h-56 -rotate-20 opacity-60" />
+                <SubtleHibiscusContour className="absolute -right-14 bottom-6 w-48 h-48 sm:w-64 sm:h-64 rotate-30 opacity-65" />
+
+                <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
                     {/* Reels Header + Scroll Controls */}
-                    <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12">
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.65, ease: EASE_SOFT }}
+                        className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 sm:mb-12"
+                    >
                         <div>
                             <h2 className="text-[2.6rem] sm:text-5xl lg:text-[3.5rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.05]">
                                 Reels &amp;{' '}
@@ -1187,7 +1726,7 @@ export default function InfluencerLanding(_props: Props) {
                                 <ChevronRight size={19} strokeWidth={1.75} />
                             </button>
                         </div>
-                    </div>
+                    </motion.div>
 
                     {/* Horizontal Reels Gallery */}
                     <div
@@ -1223,18 +1762,10 @@ export default function InfluencerLanding(_props: Props) {
                                         className="group relative aspect-[9/15.5] rounded-[2rem] bg-white p-2 shadow-[0_20px_44px_-22px_rgba(29,142,132,0.28)] border border-white cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#1D8E84]"
                                     >
                                         <div className="relative w-full h-full rounded-[1.55rem] overflow-hidden bg-[#DCF4F1]">
-                                            <video
-                                                ref={(el) => {
-                                                    videoRefs.current[idx] = el;
-                                                }}
+                                            <LazyReelVideo
                                                 src={reel.src}
                                                 poster={reel.poster}
-                                                autoPlay
-                                                loop
-                                                muted={!isUnmuted}
-                                                playsInline
-                                                preload="metadata"
-                                                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700"
+                                                isUnmuted={isUnmuted}
                                             />
 
                                             <div className="absolute inset-0 bg-linear-to-t from-[#162733]/40 via-transparent to-[#162733]/10 pointer-events-none" />
@@ -1243,8 +1774,8 @@ export default function InfluencerLanding(_props: Props) {
                                             <div className="absolute top-3.5 right-3.5">
                                                 <span
                                                     className={`w-9 h-9 rounded-full backdrop-blur-md flex items-center justify-center transition-colors ${isUnmuted
-                                                            ? 'bg-[#1D8E84] text-white'
-                                                            : 'bg-white/88 text-[#223045] group-hover:bg-white'
+                                                        ? 'bg-[#1D8E84] text-white'
+                                                        : 'bg-white/88 text-[#223045] group-hover:bg-white'
                                                         }`}
                                                 >
                                                     {isUnmuted ? (
@@ -1274,8 +1805,12 @@ export default function InfluencerLanding(_props: Props) {
                     {/* =============================================================
                         DIRECT QUOTE MODULE (#cotizar)
                        ============================================================= */}
-                    <div
+                    <motion.div
                         id="cotizar"
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.68, ease: EASE_SOFT }}
                         className="mt-16 sm:mt-24 scroll-mt-24 pastel-aqua-card rounded-[2.25rem] p-5 sm:p-8 lg:p-11"
                     >
                         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
@@ -1283,10 +1818,13 @@ export default function InfluencerLanding(_props: Props) {
                             <div className="lg:col-span-5 space-y-6">
                                 <div className="flex items-center gap-3.5">
                                     <img
-                                        src="/probar/IMG_2698.jpg"
+                                        src="/influencer/opt/quote-avatar.webp"
                                         alt="Nathika sonriendo"
+                                        width={56}
+                                        height={56}
                                         loading="lazy"
-                                        className="w-14 h-14 rounded-full object-cover object-[50%_46%] border-2 border-white shadow-sm shrink-0"
+                                        decoding="async"
+                                        className="w-14 h-14 rounded-full object-cover border-2 border-white shadow-sm shrink-0"
                                     />
                                     <div className="leading-snug">
                                         <p className="text-base font-semibold text-[#223045]">Nathika</p>
@@ -1314,15 +1852,26 @@ export default function InfluencerLanding(_props: Props) {
                                             <Instagram size={18} strokeWidth={1.7} />
                                         </span>
                                         <div>
-                                            <p className="text-sm text-[#4C6D73]">Instagram &amp; TikTok</p>
-                                            <a
-                                                href="https://instagram.com/nathikas.ve"
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="font-medium text-[#223045] hover:text-[#1D8E84] transition-colors"
-                                            >
-                                                @nathikas.ve
-                                            </a>
+                                            <p className="text-sm text-[#4C6D73]">Instagram · TikTok</p>
+                                            <div className="flex items-center gap-2 flex-wrap">
+                                                <a
+                                                    href="https://www.instagram.com/nathika._/"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="font-medium text-[#223045] hover:text-[#1D8E84] transition-colors"
+                                                >
+                                                    @nathika._
+                                                </a>
+                                                <span className="text-[#6B8C90]">·</span>
+                                                <a
+                                                    href="https://www.tiktok.com/@nathikajaja"
+                                                    target="_blank"
+                                                    rel="noopener noreferrer"
+                                                    className="font-medium text-[#223045] hover:text-[#1D8E84] transition-colors"
+                                                >
+                                                    @nathikajaja
+                                                </a>
+                                            </div>
                                         </div>
                                     </div>
 
@@ -1361,8 +1910,8 @@ export default function InfluencerLanding(_props: Props) {
                                             }}
                                             placeholder="Ej. Estudio Brisa, Café Origen..."
                                             className={`w-full px-4 py-3.5 rounded-2xl bg-[#F5FBFA] border text-base text-[#223045] placeholder:text-[#8DA0B2] focus:outline-none focus:bg-white transition-all ${formError
-                                                    ? 'border-[#D15B6B] ring-2 ring-[#D15B6B]/15'
-                                                    : 'border-[#223045]/10 focus:border-[#1D8E84] focus:ring-4 focus:ring-[#1D8E84]/10'
+                                                ? 'border-[#D15B6B] ring-2 ring-[#D15B6B]/15'
+                                                : 'border-[#223045]/10 focus:border-[#1D8E84] focus:ring-4 focus:ring-[#1D8E84]/10'
                                                 }`}
                                         />
                                         {formError ? (
@@ -1455,8 +2004,8 @@ export default function InfluencerLanding(_props: Props) {
                                                                     setServiceDropdownOpen(false);
                                                                 }}
                                                                 className={`w-full text-left px-3.5 py-2.5 rounded-xl flex items-start justify-between gap-3 transition-colors cursor-pointer ${active
-                                                                        ? 'bg-[#E5F7F5] text-[#156962]'
-                                                                        : 'hover:bg-[#F5FBFA] text-[#223045]'
+                                                                    ? 'bg-[#E5F7F5] text-[#156962]'
+                                                                    : 'hover:bg-[#F5FBFA] text-[#223045]'
                                                                     }`}
                                                             >
                                                                 <div>
@@ -1508,17 +2057,12 @@ export default function InfluencerLanding(_props: Props) {
                                 </form>
                             </div>
                         </div>
-                    </div>
+                    </motion.div>
                 </div>
             </section>
 
-            {/* FOTO ENTRE SECCIONES: REELS Y COTIZADOR -> PREGUNTAS FRECUENTES */}
-            <SectionPhotoBreak
-                src="/probar/IMG_4167.jpg"
-                alt="Nathika en retrato editorial con luz cálida"
-                objectPosition="object-[50%_46%]"
-                bgClass="bg-linear-to-b from-[#F4FBFA] via-[#F7FCFB] to-[#FAFDFC]"
-            />
+            {/* POSTAL INTERACTIVA ENTRE SECCIONES: REELS Y COTIZADOR -> PREGUNTAS FRECUENTES */}
+            <InteractiveMotoPostcard />
 
             {/* =================================================================
                 SECTION 6: PREGUNTAS FRECUENTES — AIRY SPLIT ACCORDION
@@ -1527,12 +2071,19 @@ export default function InfluencerLanding(_props: Props) {
                 id="faq"
                 className="relative py-16 sm:py-24 lg:py-28 bg-[#FAFDFC] overflow-hidden"
             >
-                <SubtleHibiscusContour className="hidden lg:block absolute -left-16 bottom-8 w-64 h-64 opacity-55" />
+                <SubtleHibiscusContour className="absolute -left-14 bottom-4 w-44 h-44 sm:w-64 sm:h-64 rotate-12 opacity-65" />
+                <SubtleHibiscusContour className="absolute -right-12 top-6 w-36 h-36 sm:w-52 sm:h-52 -rotate-24 opacity-55" />
 
                 <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
                         {/* Sticky Left Header */}
-                        <div className="lg:col-span-4 lg:sticky lg:top-28">
+                        <motion.div
+                            initial={{ opacity: 0, y: 18 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={REVEAL_ONCE}
+                            transition={{ duration: 0.65, ease: EASE_SOFT }}
+                            className="lg:col-span-4 lg:sticky lg:top-28"
+                        >
                             <h2 className="text-[2.6rem] sm:text-5xl lg:text-[3.5rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.05]">
                                 Preguntas{' '}
                                 <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
@@ -1540,7 +2091,7 @@ export default function InfluencerLanding(_props: Props) {
                                 </span>
                             </h2>
                             <p className="mt-4 text-base sm:text-lg text-[#52647A] leading-relaxed">
-                                Todo lo esencial sobre tiempos, entregables, contenido UGC y colaboraciones internacionales.
+                                Todo lo esencial sobre tiempos, entregables, contenido y colaboraciones con cualquier tipo de marca nacional e internacional.
                             </p>
 
                             <div className="mt-7">
@@ -1553,10 +2104,16 @@ export default function InfluencerLanding(_props: Props) {
                                     <span>¿Tienes otra pregunta? Escríbeme</span>
                                 </button>
                             </div>
-                        </div>
+                        </motion.div>
 
                         {/* Right Hairline Accordion */}
-                        <div className="lg:col-span-8">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={REVEAL_ONCE}
+                            transition={{ duration: 0.68, delay: 0.08, ease: EASE_SOFT }}
+                            className="lg:col-span-8"
+                        >
                             <div className="pastel-surface-card rounded-[2rem] px-6 sm:px-9 py-2 divide-y divide-[#223045]/9">
                                 {INFLUENCER_FAQS.map((item, idx) => {
                                     const isOpen = openFaqIdx === idx;
@@ -1575,8 +2132,8 @@ export default function InfluencerLanding(_props: Props) {
                                                 </span>
                                                 <span
                                                     className={`w-9 h-9 rounded-full shrink-0 flex items-center justify-center transition-all duration-300 ${isOpen
-                                                            ? 'bg-[#1D8E84] text-white rotate-180'
-                                                            : 'bg-[#E6F6F4] text-[#1D8E84] group-hover:bg-[#D5F0ED]'
+                                                        ? 'bg-[#1D8E84] text-white rotate-180'
+                                                        : 'bg-[#E6F6F4] text-[#1D8E84] group-hover:bg-[#D5F0ED]'
                                                         }`}
                                                 >
                                                     <ChevronDown size={18} strokeWidth={1.85} />
@@ -1605,7 +2162,7 @@ export default function InfluencerLanding(_props: Props) {
                                     );
                                 })}
                             </div>
-                        </div>
+                        </motion.div>
                     </div>
                 </div>
             </section>
@@ -1613,13 +2170,24 @@ export default function InfluencerLanding(_props: Props) {
             {/* =================================================================
                 SECTION 7: SOFT PASTEL FOOTER
                ================================================================= */}
-            <footer className="w-full py-14 sm:py-16 bg-[#E6F6F4] border-t border-[#1D8E84]/12 text-[#223045]">
-                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10">
+            <footer className="relative w-full py-14 sm:py-16 bg-[#E6F6F4] border-t border-[#1D8E84]/12 text-[#223045] overflow-hidden">
+                <SubtleHibiscusContour className="absolute -right-10 -bottom-10 w-36 h-36 sm:w-48 sm:h-48 rotate-18 opacity-50" />
+
+                <motion.div
+                    initial={{ opacity: 0, y: 14 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={REVEAL_ONCE}
+                    transition={{ duration: 0.6, ease: EASE_SOFT }}
+                    className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10"
+                >
                     <div className="flex flex-col md:flex-row items-center justify-between gap-8 pb-8 border-b border-[#223045]/10">
                         <div className="text-center md:text-left">
-                            <p className="font-pastel-serif text-3xl text-[#223045] leading-none">
-                                Nathika<span className="text-[#1D8E84]">.</span>
-                            </p>
+                            <div className="inline-flex items-center gap-2.5">
+                                <HibiscusLogoMark className="w-8 h-8" />
+                                <p className="font-pastel-serif text-3xl text-[#223045] leading-none">
+                                    Nathika<span className="text-[#1D8E84]">.</span>
+                                </p>
+                            </div>
                             <p className="mt-2 text-sm sm:text-base text-[#52647A]">
                                 Lifestyle · Sport · Travelling · Producción 360°
                             </p>
@@ -1628,20 +2196,20 @@ export default function InfluencerLanding(_props: Props) {
                         {/* Social Buttons */}
                         <div className="flex items-center justify-center gap-2.5 sm:gap-3">
                             <a
-                                href="https://instagram.com/nathikas.ve"
+                                href="https://www.instagram.com/nathika._/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="Instagram"
+                                aria-label="Instagram @nathika._"
                                 className="w-10 h-10 rounded-full bg-white/90 hover:bg-[#1D8E84] border border-[#223045]/10 hover:border-[#1D8E84] text-[#223045] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
                             >
                                 <Instagram size={17} strokeWidth={1.7} />
                             </a>
 
                             <a
-                                href="https://tiktok.com/@nathikas.ve"
+                                href="https://www.tiktok.com/@nathikajaja"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="TikTok"
+                                aria-label="TikTok @nathikajaja"
                                 className="w-10 h-10 rounded-full bg-white/90 hover:bg-[#1D8E84] border border-[#223045]/10 hover:border-[#1D8E84] text-[#223045] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
                             >
                                 <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
@@ -1650,20 +2218,10 @@ export default function InfluencerLanding(_props: Props) {
                             </a>
 
                             <a
-                                href="https://tiktok.com/@nathikas.ve"
+                                href="https://www.facebook.com/nathmga/"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                aria-label="YouTube"
-                                className="w-10 h-10 rounded-full bg-white/90 hover:bg-[#1D8E84] border border-[#223045]/10 hover:border-[#1D8E84] text-[#223045] hover:text-white flex items-center justify-center transition-all hover:-translate-y-0.5"
-                            >
-                                <Play size={16} strokeWidth={1.7} className="ml-0.5" />
-                            </a>
-
-                            <a
-                                href="https://instagram.com/nathikas.ve"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                aria-label="Facebook"
+                                aria-label="Facebook Nathika"
                                 className="w-10 h-10 rounded-full bg-white/90 hover:bg-[#1D8E84] border border-[#223045]/10 hover:border-[#1D8E84] text-[#223045] hover:text-white flex items-center justify-center font-semibold text-base transition-all hover:-translate-y-0.5"
                             >
                                 f
@@ -1704,7 +2262,7 @@ export default function InfluencerLanding(_props: Props) {
                             </a>
                         </p>
                     </div>
-                </div>
+                </motion.div>
             </footer>
         </div>
     );
