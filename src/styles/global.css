@@ -629,3 +629,31 @@ html {
 .pastel-scrollbar-none::-webkit-scrollbar {
     display: none;
 }
+
+@keyframes nathika-logo-marquee {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.nathika-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: nathika-logo-marquee 26s linear infinite;
+    will-change: transform;
+}
+
+@media (hover: hover) {
+    .nathika-marquee-track:hover {
+        animation-play-state: paused;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nathika-marquee-track {
+        animation: nathika-logo-marquee 44s linear infinite;
+    }
+}

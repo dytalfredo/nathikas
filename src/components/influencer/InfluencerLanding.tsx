@@ -43,6 +43,21 @@ const NAV_LINKS = [
     { label: 'Preguntas', href: '#faq' },
 ];
 
+const CLIENT_BRAND_LOGOS = [
+    { name: 'Lidotel Margarita', src: '/influencer/logos/03-lidotel.webp' },
+    { name: 'Río Supermarket', src: '/influencer/logos/08-rio.webp' },
+    { name: 'JAC Margarita', src: '/influencer/logos/10-jac-margarita.webp' },
+    { name: 'America Margarita Boutique', src: '/influencer/logos/11-america-margarita.webp' },
+    { name: 'Infinito Producciones', src: '/influencer/logos/13-infinito.webp' },
+    { name: '1900 Night Life', src: '/influencer/logos/05-1900-night-life.webp' },
+    { name: 'Ánima', src: '/influencer/logos/06-anima.webp' },
+    { name: 'Maxter Cell', src: '/influencer/logos/02-maxter-cell.webp' },
+    { name: 'Cardenales', src: '/influencer/logos/07-cardenales.webp' },
+    { name: 'TS', src: '/influencer/logos/04-ts.webp' },
+    { name: 'Cabañas Playa', src: '/influencer/logos/12-cabanas-playa.webp' },
+    { name: 'M Brand', src: '/influencer/logos/01-m-brand.webp' },
+];
+
 const HERO_QUICK_STATS = [
     { value: '13.5M', label: 'Visualizaciones · 60 días' },
     { value: '5.0M', label: 'Espectadores únicos' },
@@ -1267,7 +1282,7 @@ export default function InfluencerLanding(_props: Props) {
                 </div>
             </section>
 
-            {/* FOTO ENTRE SECCIONES: SOBRE MÍ -> MÉTRICAS */}
+            {/* FOTO ENTRE SECCIONES: SOBRE MÍ -> MARCAS & MÉTRICAS */}
             <SectionPhotoBreak
                 desktopSrc="/influencer/opt/break-paddle-desktop.webp"
                 mobileSrc="/influencer/opt/break-paddle-mobile.webp"
@@ -1276,6 +1291,75 @@ export default function InfluencerLanding(_props: Props) {
                 stickerSrc="/influencer/opt/sticker-nathika-barco.webp"
                 stickerAlt="Sticker troquelado de Nathika sonriendo en la playa"
             />
+
+            {/* =================================================================
+                CARRUSEL DE MARCAS ALIADAS — JUSTO ANTES DE MÉTRICAS
+               ================================================================= */}
+            <section
+                id="marcas"
+                aria-label="Marcas con las que he colaborado"
+                className="relative py-10 sm:py-14 bg-[#EAF8F6] overflow-hidden"
+            >
+                <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-10 mb-7 sm:mb-9">
+                    <motion.div
+                        initial={{ opacity: 0, y: 14 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={REVEAL_ONCE}
+                        transition={{ duration: 0.6, ease: EASE_SOFT }}
+                        className="text-center max-w-2xl mx-auto"
+                    >
+                        <h2 className="text-[2.1rem] sm:text-4xl lg:text-[2.75rem] font-medium text-[#223045] tracking-[-0.025em] leading-[1.08]">
+                            Marcas con las que he{' '}
+                            <span className="font-pastel-serif italic font-normal text-[#1D8E84] text-[1.12em]">
+                                colaborado
+                            </span>
+                        </h2>
+                        <p className="mt-4 text-base sm:text-lg text-[#4E6178] leading-relaxed">
+                            La aventura y el acercamiento real con la comunidad se pueden lograr con cualquier tipo de marca — desde hoteles, supermercados y autos hasta moda o tecnología: solo hace falta encontrar la fórmula correcta.
+                        </p>
+                    </motion.div>
+                </div>
+
+                {/* Infinite Smooth GPU Logo Marquee with Soft Pastel Side Fades */}
+                <div className="relative w-full overflow-hidden py-2">
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-12 sm:w-28 lg:w-40 bg-linear-to-r from-[#EAF8F6] via-[#EAF8F6]/85 to-transparent z-10"
+                    />
+                    <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-y-0 right-0 w-12 sm:w-28 lg:w-40 bg-linear-to-l from-[#EAF8F6] via-[#EAF8F6]/85 to-transparent z-10"
+                    />
+
+                    <div className="nathika-marquee-track">
+                        {[0, 1].map((dupIndex) => (
+                            <div
+                                key={dupIndex}
+                                aria-hidden={dupIndex === 1}
+                                className="flex items-center gap-5 sm:gap-7 lg:gap-9 pr-5 sm:pr-7 lg:pr-9 shrink-0"
+                            >
+                                {CLIENT_BRAND_LOGOS.map((brand) => (
+                                    <div
+                                        key={`${dupIndex}-${brand.name}`}
+                                        title={brand.name}
+                                        className="w-20 h-20 sm:w-24 sm:h-24 lg:w-26 lg:h-26 rounded-full bg-white p-1.5 shadow-[0_14px_30px_-16px_rgba(29,142,132,0.34)] border border-white shrink-0 transition-transform duration-300 hover:scale-108"
+                                    >
+                                        <img
+                                            src={brand.src}
+                                            alt={dupIndex === 0 ? `Logo ${brand.name}` : ''}
+                                            width={320}
+                                            height={320}
+                                            loading="lazy"
+                                            decoding="async"
+                                            className="w-full h-full object-cover rounded-full"
+                                        />
+                                    </div>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                </div>
+            </section>
 
             {/* =================================================================
                 SECTION 3: MÉTRICAS & AUDIENCIA — PASTEL BENTO STUDIO
