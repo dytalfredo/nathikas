@@ -47,8 +47,15 @@ const fontsHref = editorialFonts
     ? "https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Instrument+Serif:ital@0;1&family=Outfit:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap"
     : "https://fonts.googleapis.com/css2?family=Chicle&family=Nunito:wght@300;400;600;700;800&display=swap";
 
+const siteOrigin = process.env.DEPLOY_PRIME_URL || process.env.URL || appData.seo.url;
 const canonicalURL = new URL(Astro.url.pathname, appData.seo.url);
-const resolvedImage = new URL(image, appData.seo.url).toString();
+const resolvedImage = new URL(image, siteOrigin).toString();
+const imagePath = image.split("?")[0];
+const ogImageType = imagePath.endsWith(".jpg") || imagePath.endsWith(".jpeg")
+    ? "image/jpeg"
+    : imagePath.endsWith(".png")
+      ? "image/png"
+      : "image/webp";
 ---
 
 <!doctype html>
@@ -101,6 +108,9 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
         <meta property="og:image" content={resolvedImage} />
+        <meta property="og:image:type" content={ogImageType} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
         <meta property="og:site_name" content={appData.seo.siteName} />
 
         {/* Twitter */}
@@ -134,7 +144,7 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
         {/* Force one-time cache & Service Worker refresh for visitors returning from an older deployment */}
         <script is:inline>
             (function () {
-                var SITE_CACHE_VERSION = "nathika-2026-v2";
+                var SITE_CACHE_VERSION = "nathika-2026-v3";
                 var VERSION_KEY = "nathikas_site_version";
                 var RELOAD_GUARD_KEY = "nathikas_cache_reloaded_" + SITE_CACHE_VERSION;
 
@@ -165,7 +175,9 @@ const resolvedImage = new URL(image, appData.seo.url).toString();
                                         return (
                                             k.indexOf("workbox-precache") === 0 ||
                                             k === "nathikas-images-v1" ||
-                                            k.indexOf("nathikas-pages-v1") === 0
+                                            k === "nathikas-images-v2" ||
+                                            k.indexOf("nathikas-pages-v1") === 0 ||
+                                            k.indexOf("nathikas-pages-v2") === 0
                                         );
                                     });
                                     if (staleKeys.length > 0) hadStaleState = true;

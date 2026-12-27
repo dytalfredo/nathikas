@@ -66,7 +66,7 @@ export default defineConfig({
                         urlPattern: ({ request }) => request.mode === "navigate",
                         handler: "NetworkFirst",
                         options: {
-                            cacheName: "nathikas-pages-v2",
+                            cacheName: "nathikas-pages-v3",
                             networkTimeoutSeconds: 4,
                             expiration: {
                                 maxEntries: 20,
@@ -78,7 +78,7 @@ export default defineConfig({
                         urlPattern: ({ request }) => request.destination === "image",
                         handler: "CacheFirst",
                         options: {
-                            cacheName: "nathikas-images-v2",
+                            cacheName: "nathikas-images-v3",
                             expiration: {
                                 maxEntries: 80,
                                 maxAgeSeconds: 60 * 60 * 24 * 365,

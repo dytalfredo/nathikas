@@ -2264,6 +2264,42 @@ export default function InfluencerLanding(_props: Props) {
                     </div>
                 </motion.div>
             </footer>
+
+            {/* Floating Foreground SVG Hibiscus Quick-Contact Button (WhatsApp size, bottom-right) */}
+            <div className="fixed bottom-5 right-5 sm:bottom-7 sm:right-7 z-40 group flex items-center gap-2.5">
+                <span className="pointer-events-none hidden sm:inline-flex items-center px-3.5 py-2 rounded-full bg-white/95 border border-[#BCECE7] text-[#223045] text-sm font-medium shadow-[0_12px_28px_-10px_rgba(22,42,58,0.28)] opacity-0 translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-200">
+                    Contáctame por WhatsApp
+                </span>
+
+                <button
+                    type="button"
+                    onClick={() => openWhatsAppDirect('Contacto rápido desde el botón flotante')}
+                    aria-label="Contactar a Nathika por WhatsApp"
+                    className="relative w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-full bg-linear-to-br from-[#1D8E84] to-[#17776E] text-white shadow-[0_14px_32px_-8px_rgba(29,142,132,0.62)] ring-4 ring-[#C8F2ED]/85 hover:ring-[#9EE4DD] hover:scale-105 active:scale-95 flex items-center justify-center transition-all duration-200 cursor-pointer focus:outline-none focus-visible:ring-4 focus-visible:ring-[#1D8E84]"
+                >
+                    <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute -inset-1 rounded-full bg-[#9EE4DD]/45 animate-ping [animation-duration:3.4s]"
+                    />
+                    <svg
+                        viewBox="0 0 64 64"
+                        fill="none"
+                        aria-hidden="true"
+                        className="relative w-9 h-9 sm:w-10 sm:h-10 transition-transform duration-300 group-hover:rotate-12"
+                    >
+                        <g stroke="#156962" strokeWidth="1.7" strokeLinejoin="round" strokeLinecap="round">
+                            <path d="M32 32 C26 22, 29 10, 36.5 9.5 C44 9, 44.5 21, 32 32 Z" fill="#FFFFFF" fillOpacity="0.96" />
+                            <path d="M32 32 C41.5 27, 54 30.5, 54 38 C54 45.5, 42 44.5, 32 32 Z" fill="#FFFFFF" fillOpacity="0.92" />
+                            <path d="M32 32 C37 42, 33.5 54.5, 26 54.5 C18.5 54.5, 19.5 42.5, 32 32 Z" fill="#FFFFFF" fillOpacity="0.96" />
+                            <path d="M32 32 C22 36.5, 10 32.5, 10 25.5 C10 18.5, 22 19, 32 32 Z" fill="#FFFFFF" fillOpacity="0.92" />
+                            <path d="M32 32 C22.5 25, 17 14, 22.5 10 C28 6, 34 18, 32 32 Z" fill="#FFFFFF" fillOpacity="0.94" />
+                            <path d="M32 32 C37 25.5, 41.5 21, 46 16.5" stroke="#156962" strokeWidth="1.8" />
+                            <circle cx="47.2" cy="15.3" r="2.3" fill="#87D1E8" stroke="#156962" strokeWidth="1.2" />
+                            <circle cx="32" cy="32" r="3.6" fill="#1D8E84" stroke="#FFFFFF" strokeWidth="1.3" />
+                        </g>
+                    </svg>
+                </button>
+            </div>
         </div>
     );
 }
